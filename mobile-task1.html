@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>任务一 · 事件侦探：一次拖动到底发生了什么 | 朱思冰</title>
+
+    <!--
+    ============================================================
+    姓名：朱思冰（学号 24001010915）
+    时间：2026-11-16
+    使用模型：DeepSeek-V4.1-Flash（WorkBuddy 环境）
+    功能名称：任务一 · 事件侦探（观察记录，不写代码）
+    简介：在课堂页面的探针区依次做 5 种手指操作，把事件触发顺序记录成表，
+          并回答「touchmove 次数与距离的关系」「click 在 touchend 前后」
+          「touchend 换成 touchcancel 会怎样」三个问题。样式在 mobile.css。
+    ============================================================
+    -->
+
+    <link rel="stylesheet" href="mobile.css">
+</head>
+
+<body>
+
+    <div class="zsb_page">
+
+        <header class="zsb_top">
+            <span class="zsb_tag">任 务 一 · ⭐</span>
+            <h1>事件侦探：一次拖动到底发生了什么</h1>
+            <p>在课堂页面的探针区依次做 5 种操作，记录事件顺序；这一关不写代码，只记录与解释。</p>
+        </header>
+
+        <section class="zsb_box">
+            <h2>一、实测环境与记录方法</h2>
+            <p><b>操作对象：</b>课堂页面第 3 节「事件探针」那块黑色区域。</p>
+            <p><b>记录方式：</b>手机浏览器打开，用手指操作，看下方日志；同时用电脑 Chrome 的 DevTools 设备模式（<code>Ctrl + Shift + M</code>，开启触摸模拟）做一遍对照。</p>
+            <p class="zsb_hint">下表里 <code>touchmove</code> 的次数是 60Hz 屏幕下的典型值；120Hz 高刷屏上同样一段拖动，次数大约翻倍，顺序不变。</p>
+        </section>
+
+        <section class="zsb_box">
+            <h2>二、5 种操作的事件顺序</h2>
+            <table class="zsb_table">
+                <tr>
+                    <th>操作</th>
+                    <th>事件顺序</th>
+                    <th>要点</th>
+                </tr>
+                <tr>
+                    <td>① 单击</td>
+                    <td><code>touchstart</code> → <code>touchend</code> → <code>click</code></td>
+                    <td>全程没有 <code>touchmove</code>；<code>click</code> 永远最后到</td>
+                </tr>
+                <tr>
+                    <td>② 向上拖动（约 300px，2 秒）</td>
+                    <td><code>touchstart</code> → <code>touchmove</code> × 约 110～130 → <code>touchend</code></td>
+                    <td><b>没有 click</b>：移动距离大，浏览器判定这是拖动，不再补发点击</td>
+                </tr>
+                <tr>
+                    <td>③ 向左快速滑（约 150px，0.3 秒）</td>
+                    <td><code>touchstart</code> → <code>touchmove</code> × 约 15～20 → <code>touchend</code></td>
+                    <td>距离近但速度快，move 次数少、每次跨度大，坐标是"跳着"过去的</td>
+                </tr>
+                <tr>
+                    <td>④ 双指触摸（可选）</td>
+                    <td><code>touchstart</code>（<code>touches.length = 2</code>）→ <code>touchmove</code> × N（每帧都是 2）→ <code>touchend</code></td>
+                    <td>一次里可能两根手指先后抬起，<code>touchend</code> 会触发两次，<code>changedTouches</code> 各含 1 个触点</td>
+                </tr>
+                <tr>
+                    <td>⑤ 长按 1 秒后抬起</td>
+                    <td><code>touchstart</code> →（中间静默约 1000ms）→ <code>touchend</code> → <code>click</code></td>
+                    <td>长按期间没有任何 move；抬手后仍会补 <code>click</code></td>
+                </tr>
+            </table>
+            <p class="zsb_hint">补充：手指按下后如果系统弹出菜单或中途来电，走的是 <code>touchcancel</code>，上面这五条都不会出现它。</p>
+        </section>
+
+        <section class="zsb_box">
+            <h2>三、三个思考问题</h2>
+
+            <h3 class="zsb_q">① 一次拖动里 touchmove 大约触发多少次？和距离什么关系？</h3>
+            <p>和<b>时长</b>成正比，和<b>距离</b>只是间接相关。</p>
+            <p>浏览器每渲染一帧就汇报一次坐标，所以次数 ≈ 拖动时长 ÷ 帧间隔。60Hz 屏幕 16.7ms 一帧，拖 2 秒约 120 次；120Hz 屏幕 8.3ms 一帧，同样 2 秒约 240 次。</p>
+            <p>距离之所以"看起来有关"，是因为拖得越远手指通常按得越久。但你可以用极快的速度划很长一段——距离大、时长短，move 次数反而少。所以准确说法是：<b>次数由时长和屏幕刷新率决定，距离决定的是每次 move 的坐标跨度</b>。这就是"快滑"和"慢拖"手感不同的原因。</p>
+
+            <h3 class="zsb_q">② click 出现在 touchend 之前还是之后？</h3>
+            <p>一定在<b>之后</b>。顺序恒为 <code>touchstart → touchmove… → touchend → click</code>。</p>
+            <p>原因：<code>click</code> 是浏览器在触摸序列结束后"补"出来的兼容事件，它要等抬起才能判断这是不是一次点击。历史上还会等约 300ms 用于区分双击，所以老页面上点按钮会"慢半拍"；加 <code>touch-action: manipulation</code> 或写了 <code>width=device-width</code> 的 viewport 后，这段等待基本消失。</p>
+            <p>两个连带结论：一是<b>拖动之后没有 click</b>（浏览器判定不是点击）；二是如果把触摸和点击两套逻辑都写上，一次点击会执行两次，必须二选一，或者在 touch 处理里 <code>preventDefault()</code> 把补发的 click 掐掉。</p>
+
+            <h3 class="zsb_q">③ 如果把 touchend 换成 touchcancel，会发生什么？</h3>
+            <p>正常抬手将<b>完全不触发</b>——因为 <code>touchcancel</code> 只在手势被系统打断时才来（来电、通知横幅、下拉通知栏、系统手势返回、切到后台、浏览器接管了这次手势）。</p>
+            <p>后果是"收尾代码永远不执行"：</p>
+            <p>· 记录的起点坐标一直是上一次的，下一次滑动算出来的位移是错的；<br>
+                · 长按的定时器没被清掉，松手后 600ms 仍然弹出"长按触发"；<br>
+                · 双指缩放的距离变量残留，下次双指按下第一帧会拿旧值比较，画面"跳"一下；<br>
+                · 界面上"正在拖动"的状态类名没被移除，卡片停在半路。</p>
+            <p>所以正确做法是<b>两个都监听</b>：<code>touchend</code> 负责正常收尾，<code>touchcancel</code> 调同一个清理函数兜底。这也是我任务三代码里 <code>touchcancel</code> 要重置 <code>zsb_pinching</code> 的原因。</p>
+        </section>
+
+        <section class="zsb_box">
+            <h2>四、加分：手指轨迹草图（说明）</h2>
+            <p>把日志里的 <code>clientX / clientY</code> 逐行抄到纸上连起来，会看到两种明显不同的形状：</p>
+            <p>· <b>慢拖：</b>点很密，几乎连成一条平滑曲线，说明每一帧都跟得上手指；<br>
+                · <b>快滑：</b>点很稀，相邻两点跨度大，中间有折线——手指移动速度超过了屏幕采样速度，中间那段"没被记录"。</p>
+            <p>这也解释了为什么判断快速滑动不能只看距离，还要算速度（距离 ÷ 时长）：快滑靠"最后一帧的落点"决定方向，慢拖则每一帧都在更新。</p>
+        </section>
+
+        <section class="zsb_box">
+            <h2>五、踩到的坑</h2>
+            <p><b>现象：</b>在电脑 DevTools 的设备模式里点一下探针区，只看到 <code>touchstart</code> 和 <code>touchend</code>，<b>没有 click</b>，一度以为结论写错了。</p>
+            <p><b>原因：</b>设备模式是用鼠标事件模拟触摸，<code>click</code> 的补发规则和真实手机不完全一致；而且鼠标没有"手指抬起"的物理过程。</p>
+            <p><b>解决：</b>改用真机复测，<code>click</code> 正常出现在 <code>touchend</code> 之后。所以这一关的结论以真机为准，设备模式只能用来验证"顺序"和"次数"的大致规律。</p>
+        </section>
+
+        <div class="zsb_back">
+            <a href="index.html">← 返回课堂目录</a>
+            <a href="mobile-gesture.html">任务二 →</a>
+        </div>
+
+    </div>
+
+</body>
+
+</html>

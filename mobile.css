@@ -1,0 +1,390 @@
+/*!
+ * ============================================================
+ * 姓名：朱思冰（学号 24001010915）
+ * 时间：2026-11-16
+ * 使用模型：DeepSeek-V4.1-Flash（WorkBuddy 环境）
+ * 功能名称：移动端触摸事件课堂实践 · 四个任务共用样式
+ * 简介：任务一（事件侦探报告）、任务二（美食卡片）、任务三（图片查看器）、
+ *       任务四（摇一摇）四个页面共用这一份样式表；窄屏优先，桌面居中显示
+ *       手机宽度，方便用电脑预览。
+ * ============================================================
+ */
+
+* {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+}
+
+/* 带 hidden 属性的元素必须真的隐藏：
+   .zsb_btn 设了 display:inline-block，会盖掉浏览器默认的 [hidden]{display:none} */
+[hidden] {
+    display: none !important;
+}
+
+body {
+    margin: 0;
+    padding: 0 0 40px;
+    background: #f7f5ef;
+    color: #17252b;
+    font-family: "Microsoft YaHei", "PingFang SC", sans-serif;
+    line-height: 1.75;
+}
+
+.zsb_page {
+    max-width: 520px;
+    margin: 0 auto;
+    padding: 0 16px;
+}
+
+/* ---------- 顶部标题 ---------- */
+.zsb_top {
+    padding: 26px 0 18px;
+}
+
+.zsb_top .zsb_tag {
+    display: inline-block;
+    padding: 3px 12px;
+    border-radius: 999px;
+    background: #e6f2f3;
+    color: #087f8c;
+    font-size: 12px;
+    letter-spacing: .08em;
+}
+
+.zsb_top h1 {
+    margin: 12px 0 8px;
+    font-size: 26px;
+    line-height: 1.35;
+}
+
+.zsb_top p {
+    margin: 0;
+    color: #64757a;
+    font-size: 14px;
+}
+
+/* ---------- 通用面板 ---------- */
+.zsb_box {
+    margin: 18px 0;
+    padding: 18px;
+    border: 1px solid #e2dccd;
+    border-radius: 14px;
+    background: #fffdf8;
+}
+
+.zsb_box h2 {
+    margin: 0 0 10px;
+    font-size: 17px;
+}
+
+.zsb_box p {
+    margin: 8px 0;
+    font-size: 14px;
+    color: #4a565e;
+}
+
+.zsb_box code {
+    padding: 1px 5px;
+    border-radius: 3px;
+    background: #eee9db;
+    color: #b3402b;
+    font-family: Consolas, monospace;
+    font-size: 13px;
+}
+
+.zsb_hint {
+    color: #8b949a;
+    font-size: 13px;
+}
+
+/* 问答小标题（任务一三个问题的题面） */
+.zsb_q {
+    margin: 18px 0 6px;
+    font-size: 15px;
+    color: #087f8c;
+}
+
+/* ---------- 表格 ---------- */
+.zsb_table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13.5px;
+}
+
+.zsb_table th,
+.zsb_table td {
+    padding: 8px 10px;
+    border-bottom: 1px solid #e6e0d1;
+    text-align: left;
+    vertical-align: top;
+}
+
+.zsb_table th {
+    color: #087f8c;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+/* ---------- 任务二：美食卡片 ---------- */
+.zsb_stage {
+    position: relative;
+    height: 300px;
+    margin: 4px 0 14px;
+    touch-action: pan-y;          /* 纵向交给浏览器滚动，横向由脚本接管 */
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
+}
+
+.zsb_dish {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 22px;
+    border-radius: 18px;
+    color: #fff;
+    box-shadow: 0 14px 30px rgba(23, 37, 43, .22);
+    transition: transform .3s ease, opacity .3s ease;
+    will-change: transform;
+}
+
+.zsb_dish.zsb_g0 { background: linear-gradient(140deg, #d8563f, #f0a34a); }
+.zsb_dish.zsb_g1 { background: linear-gradient(140deg, #087f8c, #4fb3a5); }
+.zsb_dish.zsb_g2 { background: linear-gradient(140deg, #6b4bb5, #b07ad6); }
+.zsb_dish.zsb_g3 { background: linear-gradient(140deg, #2f6b3f, #7ab55c); }
+
+.zsb_dish h3 {
+    margin: 0 0 6px;
+    font-size: 24px;
+}
+
+.zsb_dish p {
+    margin: 0;
+    font-size: 14px;
+    color: rgba(255, 255, 255, .9);
+}
+
+.zsb_dish .zsb_no {
+    position: absolute;
+    top: 16px;
+    right: 18px;
+    font-size: 13px;
+    letter-spacing: .1em;
+    color: rgba(255, 255, 255, .8);
+}
+
+/* 甩出去 / 从另一侧进来 */
+.zsb_dish.zsb_out_left { transform: translateX(-115%) rotate(-7deg); opacity: 0; }
+.zsb_dish.zsb_out_right { transform: translateX(115%) rotate(7deg); opacity: 0; }
+.zsb_dish.zsb_enter_right { transition: none; transform: translateX(115%) rotate(7deg); opacity: 0; }
+.zsb_dish.zsb_enter_left { transition: none; transform: translateX(-115%) rotate(-7deg); opacity: 0; }
+
+.zsb_bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    font-size: 13.5px;
+    color: #64757a;
+}
+
+.zsb_bar strong { color: #17252b; }
+
+.zsb_toast {
+    min-height: 22px;
+    margin-top: 8px;
+    font-size: 13.5px;
+    color: #b3402b;
+    opacity: 0;
+    transition: opacity .2s ease;
+}
+
+.zsb_toast.zsb_show { opacity: 1; }
+
+.zsb_dots {
+    display: flex;
+    gap: 6px;
+}
+
+.zsb_dots i {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #d6d0c1;
+}
+
+.zsb_dots i.zsb_on { background: #087f8c; }
+
+/* ---------- 任务三：图片查看器 ---------- */
+.zsb_viewer {
+    position: relative;
+    height: 380px;
+    margin: 4px 0 12px;
+    overflow: hidden;
+    border-radius: 14px;
+    background: #101820;
+    touch-action: none;            /* 手势全部由脚本接管 */
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
+}
+
+.zsb_viewer img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    transform-origin: 0 0;
+    will-change: transform;
+}
+
+.zsb_viewer.zsb_anim img { transition: transform .25s ease; }
+
+.zsb_scale_badge {
+    position: absolute;
+    right: 12px;
+    bottom: 12px;
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: rgba(0, 0, 0, .55);
+    color: #fff;
+    font-size: 12px;
+    font-family: Consolas, monospace;
+}
+
+/* ---------- 任务四：摇一摇 ---------- */
+.zsb_shake_wrap {
+    padding: 26px 18px;
+    border-radius: 18px;
+    background: linear-gradient(150deg, #17252b, #22505c);
+    color: #fffdf8;
+    text-align: center;
+}
+
+.zsb_shake_wrap h2 {
+    margin: 0 0 6px;
+    font-size: 19px;
+}
+
+.zsb_shake_wrap p {
+    margin: 0 0 16px;
+    color: #b9cfd6;
+    font-size: 13.5px;
+}
+
+.zsb_phone_icon {
+    font-size: 46px;
+    line-height: 1;
+    transition: transform .15s ease;
+}
+
+.zsb_phone_icon.zsb_shaking {
+    animation: zsb_shake_it .5s ease;
+}
+
+@keyframes zsb_shake_it {
+    0%, 100% { transform: rotate(0) translateX(0); }
+    20% { transform: rotate(-14deg) translateX(-6px); }
+    45% { transform: rotate(12deg) translateX(6px); }
+    70% { transform: rotate(-8deg) translateX(-3px); }
+}
+
+.zsb_result {
+    margin-top: 14px;
+    padding: 14px;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, .1);
+    font-size: 15px;
+    opacity: 0;
+    transform: translateY(8px);
+    transition: opacity .25s ease, transform .25s ease;
+}
+
+.zsb_result.zsb_show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.zsb_result b {
+    display: block;
+    font-size: 21px;
+    color: #f4c95d;
+    margin-bottom: 4px;
+}
+
+.zsb_btn {
+    display: inline-block;
+    margin: 8px 6px 0;
+    padding: 10px 20px;
+    border: 1px solid #087f8c;
+    border-radius: 999px;
+    background: #fffdf8;
+    color: #087f8c;
+    font-size: 14px;
+    font-family: inherit;
+    cursor: pointer;
+}
+
+.zsb_btn:active {
+    background: #087f8c;
+    color: #fffdf8;
+}
+
+.zsb_warn {
+    margin-top: 12px;
+    padding: 10px 12px;
+    border-left: 3px solid #e97843;
+    background: rgba(255, 255, 255, .08);
+    font-size: 13px;
+    color: #ffd9c6;
+    text-align: left;
+}
+
+/* ---------- 演示视频 ---------- */
+.zsb_video video {
+    width: 100%;
+    border-radius: 12px;
+    background: #101820;
+    display: block;
+}
+
+.zsb_video_tip {
+    margin: 8px 0 0;
+    font-size: 13px;
+    color: #b3402b;
+}
+
+.zsb_video_tip.zsb_hide {
+    display: none;
+}
+
+/* ---------- 底部返回 ---------- */
+.zsb_back {
+    margin: 26px 0 0;
+    font-size: 14px;
+}
+
+.zsb_back a {
+    color: #087f8c;
+    text-decoration: none;
+    margin-right: 14px;
+}
+
+/* ---------- 桌面预览时给个手机外框的感觉 ---------- */
+@media (min-width: 560px) {
+    .zsb_page {
+        margin-top: 26px;
+        padding: 26px 22px 34px;
+        border-radius: 20px;
+        background: #fffdf8;
+        box-shadow: 0 18px 44px rgba(23, 37, 43, .12);
+    }
+
+    .zsb_box {
+        background: #fdfcf7;
+    }
+}

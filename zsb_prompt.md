@@ -87,3 +87,21 @@ https://spontaneous-valkyrie-4e4229.netlify.app/json-fetch-lesson @db.json  @企
 - `poems.html` + `poems.css` + `js/zsb_poems.js`：Promise.all 并发取两份数据、上图下文卡片、关键字搜索、按标题长度排序、catch 兜底提示
 - `db/README.md`：启动步骤、三档任务完成情况、答辩四问
 - index.html 增加到 20 个模块（20 / FETCH · JSON）
+
+---
+
+## 2026-11-16 · 模型：DeepSeek-V4.1-Flash（WorkBuddy 环境）
+
+**提示词原文：**
+
+移动端课堂实践提交形式：任务一-任务四，完成之后发布到github或者netlify，其中任务一、任务二不需要提交手机端操作视频，任务一按要求操纵并提交三个思考问题几对应答案，任务二：写出效果即可，发布后能看到，任务三、任务四：写出效果并插入手机实体演示视频（再拿一个设备录制）   任务地址：https://spontaneous-valkyrie-4e4229.netlify.app/mobile-events-lesson
+
+**执行摘要：**
+
+- `mobile.css` 四个页面共用样式；`js/zsb_gesture.js` / `js/zsb_zoom.js` / `js/zsb_sensor.js` / `js/zsb_video.js`
+- `mobile-task1.html`：5 种操作的事件顺序表 + 三个思考问题（touchmove 次数与时长/刷新率的关系、click 在 touchend 之后、touchcancel 的后果）
+- `mobile-gesture.html`：4 道菜，阈值 40px、冷却 300ms、touch-action: pan-y、边界提示
+- `mobile-zoom.html`：1～4 倍双指缩放（中点锚定）、双击 1x/2x、放大后拖动与回弹、横屏保留倍数
+- `mobile-sensor.html`：accelerationIncludingGravity 合成 > 18 判定摇动、1.5s 冷却、iOS 权限按钮、无传感器降级按钮
+- 页面均含「踩到的坑」；任务三、四预留 `video/` 下两个 mp4 的播放位，文件缺失时显示提示
+- index.html 增至 26 个模块（23 侦探 / 24 手势 / 25 缩放 / 26 传感器）

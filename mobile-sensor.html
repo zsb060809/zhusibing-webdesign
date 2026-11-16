@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>任务四 · 摇一摇抽今日菜谱 | 朱思冰</title>
+
+    <!--
+    ============================================================
+    姓名：朱思冰（学号 24001010915）
+    时间：2026-11-16
+    使用模型：DeepSeek-V4.1-Flash（WorkBuddy 环境）
+    功能名称：任务四 · 摇一摇彩蛋（设备传感器 + 权限 + 降级）
+    简介：监听 devicemotion，用 accelerationIncludingGravity 算三轴合成
+          加速度，超过 18 判定为摇动，1.5 秒冷却；摇动后随机抽一道菜并
+          弹出来。iOS 13+ 需要点按钮授权；没有传感器或收不到数据时显示
+          提示，并给出"点我抽一次"的降级按钮。逻辑写在 js/zsb_sensor.js。
+          页面底部预留手机实拍演示视频的位置。
+    ============================================================
+    -->
+
+    <link rel="stylesheet" href="mobile.css">
+</head>
+
+<body>
+
+    <div class="zsb_page">
+
+        <header class="zsb_top">
+            <span class="zsb_tag">任 务 四 · ⭐⭐⭐⭐</span>
+            <h1>摇一摇，抽今日菜谱</h1>
+            <p>拿起手机晃一下。电脑上收不到传感器数据，会走降级分支。</p>
+        </header>
+
+        <div class="zsb_shake_wrap">
+            <div class="zsb_phone_icon" id="zsbPhoneIcon">📱</div>
+            <h2>摇一摇手机</h2>
+            <p>抽一道今天吃什么 —— 摇动一次只出一次结果</p>
+
+            <button class="zsb_btn" id="zsbAuthBtn" type="button" hidden>允许体感权限</button>
+            <button class="zsb_btn" id="zsbDrawBtn" type="button" hidden>点我抽一次</button>
+
+            <div class="zsb_result" id="zsbResult">
+                <b id="zsbDish">—</b>
+                <span id="zsbDishDesc"></span>
+            </div>
+
+            <p class="zsb_warn" id="zsbWarn" hidden></p>
+            <p class="zsb_hint" id="zsbState">正在监测摇动……</p>
+        </div>
+
+        <section class="zsb_box">
+            <h2>这段代码在判断什么</h2>
+            <p>手机静止时，<code>accelerationIncludingGravity</code> 的三个分量合起来约等于 9.8（就是重力）。摇动时某一轴会突然冲到几十，所以用</p>
+            <p><code>√(x² + y² + z²) &gt; 18</code></p>
+            <p>判定"这一下是摇"。阈值太低会走路都触发，太高又摇不出来；18 是手机横竖握都能触发、但不会误触的值。</p>
+        </section>
+
+        <section class="zsb_box">
+            <h2>acceleration 与 accelerationIncludingGravity 的区别</h2>
+            <table class="zsb_table">
+                <tr>
+                    <th>属性</th>
+                    <th>含义</th>
+                    <th>静止时</th>
+                </tr>
+                <tr>
+                    <td><code>acceleration</code></td>
+                    <td>设备自己产生的加速度，<b>不含重力</b>（有的设备靠软件去重力，误差较大）</td>
+                    <td>约 0</td>
+                </tr>
+                <tr>
+                    <td><code>accelerationIncludingGravity</code></td>
+                    <td>传感器直接读到的值，<b>包含重力</b></td>
+                    <td>合起来约 9.8</td>
+                </tr>
+            </table>
+            <p>摇一摇用后者更稳：重力是个固定底数，摇动的尖峰很容易从底数上"跳"出来；用前者时有些安卓机压根不给数据。</p>
+        </section>
+
+        <section class="zsb_box">
+            <h2>为什么必须做降级</h2>
+            <p>三件现实的事：</p>
+            <p><b>①</b> 电脑浏览器没有加速度传感器，<code>devicemotion</code> 事件要么不触发，要么 <code>accelerationIncludingGravity</code> 是 <code>null</code>。不判断就会一直白屏等下去，用户以为页面坏了。</p>
+            <p><b>②</b> iOS 13 以后，传感器权限必须由用户点击触发申请，页面一加载就监听会被静默拒绝，且不报错——最难查的那种"没反应"。</p>
+            <p><b>③</b> 老师的电脑、你的电脑、评审的手机，三台设备情况都可能不同。给一个"点我抽一次"的按钮，功能就不会因为环境而彻底失效。</p>
+            <p>所以代码里三层判断：<code>'DeviceMotionEvent' in window</code> → iOS 权限按钮 → 2 秒内没收到数据就认为不支持，任何一层走不通都落到同一个降级分支。</p>
+        </section>
+
+        <!-- 手机实拍演示视频 -->
+        <section class="zsb_box">
+            <h2>手机实体演示</h2>
+            <p class="zsb_hint">用另一台设备拍摄手机摇动的过程，存成 <code>video/mobile-sensor.mp4</code>。</p>
+            <div class="zsb_video">
+                <video data-zsb-video="zsbSensorVideoTip" src="video/mobile-sensor.mp4"
+                       controls playsinline preload="metadata"></video>
+                <p class="zsb_video_tip" id="zsbSensorVideoTip">视频待放入 video/mobile-sensor.mp4，放入后刷新即可播放。</p>
+            </div>
+        </section>
+
+        <section class="zsb_box">
+            <h2>答辩要点</h2>
+            <p><b>一次摇动怎么只触发一次？</b>触发后记下时间戳，1.5 秒内再超过阈值也不处理。摇一下过程中 <code>devicemotion</code> 会连续触发几十次，没有冷却就会连抽七八道菜。</p>
+            <p><b>怎么判断设备不支持？</b>先看 <code>'DeviceMotionEvent' in window</code>；再看 2 秒内有没有收到带数据的回调；iOS 还要看权限是否 granted。三条任一不满足就显示提示并放出降级按钮。</p>
+            <p><b>为什么不在 <code>touchmove</code> 里算？</b>那是手指在屏幕上的位移，摇手机时手指根本没碰屏幕，两者是不同的输入源。</p>
+        </section>
+
+        <section class="zsb_box">
+            <h2>踩到的坑</h2>
+            <p><b>现象：</b>电脑上打开页面，一直显示"需要先允许体感权限"，点了按钮也没反应，怎么也走不到"设备不支持"的提示。</p>
+            <p><b>原因：</b>原来的判断是"<code>typeof DeviceMotionEvent.requestPermission === 'function'</code> 就显示授权按钮"。但桌面版 Chrome 也定义了这个函数，只是调用必被拒——于是所有设备都进了 iOS 分支，降级分支永远走不到。</p>
+            <p><b>解决：</b>先按 UA 判断是不是 iOS（含 iPadOS 伪装成 Mac 的情况），只有 iOS 才走授权按钮；其余平台直接开始监听，2 秒没数据就显示"当前设备不支持"并放出降级按钮。</p>
+        </section>
+
+        <div class="zsb_back">
+            <a href="index.html">← 返回课堂目录</a>
+            <a href="mobile-zoom.html">← 任务三</a>
+            <a href="mobile-task1.html">任务一</a>
+        </div>
+
+    </div>
+
+    <script src="js/zsb_sensor.js"></script>
+    <script src="js/zsb_video.js"></script>
+</body>
+
+</html>

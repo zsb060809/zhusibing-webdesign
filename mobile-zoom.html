@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>任务三 · 图片查看器（双指缩放） | 朱思冰</title>
+
+    <!--
+    ============================================================
+    姓名：朱思冰（学号 24001010915）
+    时间：2026-11-16
+    使用模型：DeepSeek-V4.1-Flash（WorkBuddy 环境）
+    功能名称：任务三 · 图片查看器（双指缩放 + 双击放大 + 单指拖动）
+    简介：双指在图片上捏合可 1～4 倍缩放，以两指中点为锚点不跳；双击在
+          1x / 2x 之间切换；放大后单指可拖动查看细节，1x 时不能拖；
+          横竖屏切换保留当前倍数只重收边界。交互写在 js/zsb_zoom.js。
+          页面底部预留手机实拍演示视频的位置。
+    ============================================================
+    -->
+
+    <link rel="stylesheet" href="mobile.css">
+</head>
+
+<body>
+
+    <div class="zsb_page">
+
+        <header class="zsb_top">
+            <span class="zsb_tag">任 务 三 · ⭐⭐⭐</span>
+            <h1>图片查看器：双指缩放</h1>
+            <p>双指捏合缩放（1～4×）、双击在 1×/2× 之间切换、放大后单指拖动。</p>
+        </header>
+
+        <!-- 图片舞台：overflow:hidden + touch-action:none，手势全归脚本 -->
+        <div class="zsb_viewer" id="zsbViewer">
+            <img id="zsbPhoto" src="swiper-imgs/aida_modu.jpg" alt="爱达·魔都号">
+            <span class="zsb_scale_badge" id="zsbScaleBadge">1.00×</span>
+        </div>
+
+        <section class="zsb_box">
+            <h2>怎么试</h2>
+            <table class="zsb_table">
+                <tr>
+                    <th>操作</th>
+                    <th>结果</th>
+                </tr>
+                <tr>
+                    <td>双指捏合 / 张开</td>
+                    <td>缩小到 1×、放大到 4×，超出部分有阻尼拉不动</td>
+                </tr>
+                <tr>
+                    <td>双击图片</td>
+                    <td>1× 与 2× 之间切换，0.25 秒过渡</td>
+                </tr>
+                <tr>
+                    <td>放大后单指拖动</td>
+                    <td>拖动画面看细节，到边缘会回弹</td>
+                </tr>
+                <tr>
+                    <td>1× 时单指拖动</td>
+                    <td>不动——1 倍没有可看的细节，禁止拖出边界</td>
+                </tr>
+                <tr>
+                    <td>放大后旋转手机</td>
+                    <td>倍数保留，位置自动收进新边界，不会飞到屏幕外</td>
+                </tr>
+            </table>
+            <p class="zsb_hint">右下角的倍数徽章是实时值，答辩时可以指着它说明「现在是几倍」。</p>
+        </section>
+
+        <!-- 手机实拍演示视频 -->
+        <section class="zsb_box">
+            <h2>手机实体演示</h2>
+            <p class="zsb_hint">用另一台设备拍摄手机上的操作过程，存成 <code>video/mobile-zoom.mp4</code>。</p>
+            <div class="zsb_video">
+                <video data-zsb-video="zsbZoomVideoTip" src="video/mobile-zoom.mp4"
+                       controls playsinline preload="metadata" poster="swiper-imgs/aida_modu.jpg"></video>
+                <p class="zsb_video_tip" id="zsbZoomVideoTip">视频待放入 video/mobile-zoom.mp4，放入后刷新即可播放。</p>
+            </div>
+        </section>
+
+        <section class="zsb_box">
+            <h2>怎么保证「缩放不跳」</h2>
+            <p>图片用 <code>transform: translate(x, y) scale(s)</code>，样式原点定在容器左上角（<code>transform-origin: 0 0</code>）。这样缩放时任何一点的位置都能用一行公式算出来：</p>
+            <p><code>屏幕坐标 = translate + scale × 图片坐标</code></p>
+            <p>反过来，想让「两指中点下面那一点」始终停在原地，就把 <code>translate</code> 反解出来：</p>
+            <p><code>tx = 当前中点 − (起始中点 − 起始tx) × (新倍数 ÷ 起始倍数)</code></p>
+            <p>代码里就是这个 <code>zsb_k</code>：每次 <code>touchmove</code> 都用它重算一次位移，所以无论手指怎么挪，中点下的像素都不动，看起来就不"跳"。只改 <code>scale</code> 不改 <code>translate</code> 才会跳——因为默认以左上角为原点，一放大整张图就往右下窜。</p>
+        </section>
+
+        <section class="zsb_box">
+            <h2>答辩要点</h2>
+            <p><b>边界怎么处理？</b>放大 s 倍后，横向可移动范围是 <code>[W × (1−s), 0]</code>，纵向同理。拖动时若超出范围只跟手 30%，松手后带动画弹回，这就是"阻尼"。</p>
+            <p><b>为什么 <code>touchmove</code> 要用 <code>{ passive: false }</code>？</b>被动监听里 <code>preventDefault()</code> 无效，浏览器会照旧执行默认行为（整页缩放、页面滚动）。要阻止就必须声明非被动。</p>
+            <p><b>双击怎么判断？</b>按下到抬起小于 250ms、位移小于 12px 才算"点"；两次"点"间隔小于 300ms 才算双击。判断完把上次时间清零，避免三下被算成两次双击。</p>
+            <p><b>旋转屏幕为什么状态还在？</b>状态存在 JS 变量里（<code>zsb_scale / zsb_tx / zsb_ty</code>），DOM 重建不会丢；<code>orientationchange</code> 时只按新尺寸重新收边界，不重置倍数。</p>
+        </section>
+
+        <section class="zsb_box">
+            <h2>踩到的坑</h2>
+            <p><b>现象：</b>双指缩放后抬起一根手指、用剩下那根继续拖，图片会突然"跳"一段距离。</p>
+            <p><b>原因：</b>单指拖动用的是按下时记的起点 <code>zsb_start_tx</code>，而那时还是缩放前的值；缩放已经把位移改掉了，两者一减就多出一段。</p>
+            <p><b>解决：</b>在 <code>touchend</code> 里判断"还剩一根手指"（<code>e.touches.length === 1</code>），用当前的 <code>clientX/clientY</code> 和收边界后的位移重新记一次起点，之后再拖就是连续的。</p>
+        </section>
+
+        <div class="zsb_back">
+            <a href="index.html">← 返回课堂目录</a>
+            <a href="mobile-gesture.html">← 任务二</a>
+            <a href="mobile-sensor.html">任务四 →</a>
+        </div>
+
+    </div>
+
+    <script src="js/zsb_zoom.js"></script>
+    <script src="js/zsb_video.js"></script>
+</body>
+
+</html>

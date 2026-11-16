@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>任务二 · 手势卡片（左右滑动切菜） | 朱思冰</title>
+
+    <!--
+    ============================================================
+    姓名：朱思冰（学号 24001010915）
+    时间：2026-11-16
+    使用模型：DeepSeek-V4.1-Flash（WorkBuddy 环境）
+    功能名称：任务二 · 手势卡片：左右滑动切换中华美食
+    简介：一张卡片里放 4 道菜（菜名／简介／渐变背景），左右滑动切换，
+          阈值 40px、冷却 300ms、到边界给提示；容器 touch-action: pan-y
+          保证纵向仍可滚动页面。交互写在 js/zsb_gesture.js，样式在 mobile.css。
+    ============================================================
+    -->
+
+    <link rel="stylesheet" href="mobile.css">
+</head>
+
+<body>
+
+    <div class="zsb_page">
+
+        <header class="zsb_top">
+            <span class="zsb_tag">任 务 二 · ⭐⭐</span>
+            <h1>手势卡片：左右滑动切换</h1>
+            <p>在卡片上左右滑动。距离不到 40px 不算滑动，快速连滑也只走一张。</p>
+        </header>
+
+        <!-- 卡片舞台：手势在这块区域接管 -->
+        <div class="zsb_stage" id="zsbStage">
+            <div class="zsb_dish zsb_g0" id="zsbCard">
+                <span class="zsb_no" id="zsbDishNo">NO.01</span>
+                <h3 id="zsbDishName">北京烤鸭</h3>
+                <p id="zsbDishDesc">果木炭火烤制，皮脆肉嫩，片成薄片配荷叶饼、甜面酱和葱丝。</p>
+            </div>
+        </div>
+
+        <div class="zsb_bar">
+            <strong id="zsbPos">第 1 / 4 张</strong>
+            <div class="zsb_dots" id="zsbDots">
+                <i class="zsb_on"></i><i></i><i></i><i></i>
+            </div>
+        </div>
+        <p class="zsb_toast" id="zsbToast"></p>
+
+        <section class="zsb_box">
+            <h2>这几种情况分别会怎样</h2>
+            <table class="zsb_table">
+                <tr>
+                    <th>操作</th>
+                    <th>结果</th>
+                </tr>
+                <tr>
+                    <td>轻轻点一下卡片（不动）</td>
+                    <td>不切换，位移没到 40px 阈值</td>
+                </tr>
+                <tr>
+                    <td>向左滑超过 40px</td>
+                    <td>切到下一道，卡片从右侧滑入</td>
+                </tr>
+                <tr>
+                    <td>在第一张还往右滑</td>
+                    <td>提示「已经是第一张了」，画面不动</td>
+                </tr>
+                <tr>
+                    <td>快速连滑两下</td>
+                    <td>只走一张，300ms 冷却把第二下挡掉</td>
+                </tr>
+                <tr>
+                    <td>竖着上下拖</td>
+                    <td>交给浏览器，正常滚动页面</td>
+                </tr>
+            </table>
+        </section>
+
+        <section class="zsb_box">
+            <h2>答辩要点</h2>
+            <p><b>阈值为什么是 40px？</b>手指按下时几乎不可能完全不动，几像素的抖动很常见；阈值太小（比如 5px）会把每一次点击都识别成滑动。40px 大约是一个指腹的宽度，卡片越大可以适当调大。</p>
+            <p><b>怎么防止一次快滑跳两张？</b>两层保护：动画进行中 <code>zsb_locked</code> 为真，直接 return；另外记录上一次切换的时间，300ms 内再来一次也 return。</p>
+            <p><b>为什么容器写 <code>touch-action: pan-y</code>？</b>告诉浏览器「横向归我，纵向还给你」。写 <code>none</code> 页面就滚不动了，不写则手指一横划页面先跟着上下抖。</p>
+            <p><b>为什么抬手取 <code>changedTouches[0]</code>？</b><code>touchend</code> 触发时这根手指已经从 <code>touches</code> 里移除了，用 <code>touches[0]</code> 可能拿到别的手指，甚至 undefined。</p>
+        </section>
+
+        <section class="zsb_box">
+            <h2>踩到的坑</h2>
+            <p><b>现象：</b>第一版在手机上横向滑卡片，卡片没怎么动，页面却上下抖了一下，手感很"飘"。</p>
+            <p><b>原因：</b>容器没写 <code>touch-action</code>，浏览器把手势优先给了页面滚动，脚本收到的是断断续续的坐标。</p>
+            <p><b>解决：</b>给卡片舞台加 <code>touch-action: pan-y</code>——横向归脚本，纵向还给浏览器。写 <code>none</code> 会更彻底，但整块区域就滚不动了，不合适。</p>
+        </section>
+
+        <div class="zsb_back">
+            <a href="index.html">← 返回课堂目录</a>
+            <a href="mobile-task1.html">任务一</a>
+            <a href="mobile-zoom.html">任务三 →</a>
+        </div>
+
+    </div>
+
+    <script src="js/zsb_gesture.js"></script>
+</body>
+
+</html>

@@ -127,7 +127,7 @@
                     <p class="eyebrow" style="color: var(--orange);" data-page-node-id="9iJ64abJe4QHBlw7lZWrLz">COURSE DIRECTORY</p>
                     <h2 id="directory-title" data-page-node-id="kQQllUlC3LB3q2AB7nBnxr">课堂目录</h2>
                 </div>
-                <p data-page-node-id="qiWAzdyk3Lwg9de94pJQmB">已完成 22 个模块 · 后续持续增加</p>
+                <p data-page-node-id="qiWAzdyk3Lwg9de94pJQmB">已完成 26 个模块 · 后续持续增加</p>
             </div>
             <div class="directory" data-page-node-id="hHKtRGkkgwH58QPWefqavY">
                 <a class="lesson" href="html-basics.html" data-page-node-id="iwp3mOXRXpZZlsrsZEoKQe">
@@ -261,6 +261,30 @@
                     <h3>诗词列表 · 从 JSON 到 fetch</h3>
                     <p>上图下文卡片的数据不写死在页面里，而是用 fetch 向本地 Express 接口取（端口 3015），再用 Promise.all 同时拿作者列表；带关键字搜索与按标题长度排序，服务器没启动会给出提示。</p>
                     <span class="lesson-link">查看页面</span>
+                </a>
+                <a class="lesson" href="mobile-task1.html">
+                    <span class="lesson-number">23 / MOBILE · 侦探</span>
+                    <h3>任务一 · 事件侦探（观察记录）</h3>
+                    <p>在探针区做 5 种手指操作，记录 touchstart / touchmove / touchend / click 的真实顺序，并回答 touchmove 次数、click 的时机、touchcancel 的后果三个问题。</p>
+                    <span class="lesson-link">查看记录</span>
+                </a>
+                <a class="lesson" href="mobile-gesture.html">
+                    <span class="lesson-number">24 / MOBILE · 手势</span>
+                    <h3>任务二 · 手势卡片（左右滑切换）</h3>
+                    <p>四道菜左右滑动切换，阈值 40px 过滤误触、300ms 冷却防止跳两张、到边界给提示，容器 touch-action: pan-y 保住纵向滚动。</p>
+                    <span class="lesson-link">滑动试试</span>
+                </a>
+                <a class="lesson" href="mobile-zoom.html">
+                    <span class="lesson-number">25 / MOBILE · 缩放</span>
+                    <h3>任务三 · 图片查看器（双指缩放）</h3>
+                    <p>双指 1～4 倍缩放并以两指中点为锚点不跳，双击在 1x/2x 切换，放大后单指拖动、到边回弹，旋转屏幕保留倍数；页面预留手机实拍视频位。</p>
+                    <span class="lesson-link">打开查看器</span>
+                </a>
+                <a class="lesson" href="mobile-sensor.html">
+                    <span class="lesson-number">26 / MOBILE · 传感器</span>
+                    <h3>任务四 · 摇一摇抽今日菜谱</h3>
+                    <p>用 accelerationIncludingGravity 算合成加速度，超过 18 判定摇动并 1.5 秒冷却；iOS 需按钮授权，无传感器时给提示与"点我抽一次"降级。</p>
+                    <span class="lesson-link">摇一摇</span>
                 </a>
             </div>
         </section>
