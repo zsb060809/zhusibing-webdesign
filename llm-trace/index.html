@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<!--
+    姓名：朱思冰 | 学号：24001010915 | 时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash
+    文件名：index.html（线上展示版）
+    功能：AI 应用测试结果展示
+    简介：把四项能力（双服务商切换客服、知识库 RAG、图像识别、语音识别）的运行截图
+          按文档式版式逐条列出，每项附一句结论。截图均来自本机真实运行，非示意图。
+-->
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI 应用测试结果 · 朱思冰 24001010915</title>
+    <meta name="description" content="朱思冰（24001010915）的 LLM 应用实践测试结果：双服务商切换客服、知识库 RAG、图像识别、语音识别。">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2314532d'/%3E%3Cpath d='M9 22V10h3v9.5h6V22z' fill='%23fff'/%3E%3Ccircle cx='23' cy='12' r='2.4' fill='%236ee7b7'/%3E%3C/svg%3E">
+    <link rel="stylesheet" href="css/wy_trace.css">
+</head>
+
+<body>
+    <div class="wy_td_wrap">
+
+        <!-- ===== 顶部：姓名学号 + 标识 ===== -->
+        <div class="wy_td_topbar">
+            <span class="wy_td_back">朱思冰 · 24001010915</span>
+            <span class="wy_td_brand">AI DEMO</span>
+        </div>
+
+        <h1 class="wy_td_title">AI 应用测试结果</h1>
+        <p class="wy_td_sub">课堂作业运行截图 · 四项能力全部实现</p>
+
+        <!-- ===== 说明块 ===== -->
+        <div class="wy_td_note">
+            <strong>说明：</strong>以下五张截图来自本地运行的 AI 应用（端口 <code>8915</code>，取自学号
+            24001010915 的后三位），涵盖 <b>在线客服（双服务商切换）</b>、<b>知识库问答</b>、<b>图像识别</b>、
+            <b>语音识别</b> 四类能力。在线客服同时接入硅基流动 DeepSeek-V4-Flash 与七牛
+            Qwen3.8-Flash，可一键切换继续对话。每张截图右上角即该页面当时的真实访问地址。
+        </div>
+
+        <!-- ===== 第一组：在线客服 ===== -->
+        <div class="wy_td_chip">AI 助手 · 在线客服</div>
+
+        <article class="wy_td_card">
+            <div class="wy_td_hd">
+                <span class="wy_td_no">1</span>
+                <div class="wy_td_hd_txt">
+                    <h2 class="wy_td_card_title">AI 助手 · 在线客服（硅基流动）</h2>
+                    <p class="wy_td_desc">接入硅基流动 DeepSeek-V4-Flash，首轮对话回答营业时间与招牌菜，并列出知识库命中片段与相似度</p>
+                </div>
+            </div>
+            <div class="wy_trace_img_box wy_td_shot">
+                <img src="img/trace/trace-01-provider-siliconflow.jpg" alt="硅基流动平台下的在线客服对话" loading="lazy">
+            </div>
+            <p class="wy_td_result">实测：问「你们几点开门？招牌菜有什么推荐？」，回答命中知识库 3 片，相似度 0.549 / 0.432 / 0.4249。</p>
+        </article>
+
+        <article class="wy_td_card">
+            <div class="wy_td_hd">
+                <span class="wy_td_no">2</span>
+                <div class="wy_td_hd_txt">
+                    <h2 class="wy_td_card_title">AI 助手 · 在线客服（七牛云）</h2>
+                    <p class="wy_td_desc">下拉框切到七牛云 Qwen3.8-Flash，同一句问题继续对话，接口与人设不变，回答照常</p>
+                </div>
+            </div>
+            <div class="wy_trace_img_box wy_td_shot">
+                <img src="img/trace/trace-02-provider-qiniu.jpg" alt="七牛云平台下的在线客服对话" loading="lazy">
+            </div>
+            <p class="wy_td_result">实测：切换只改前端传的 <code>provider</code> 字段，后端从平台注册表取 baseURL / model / apiKey，Key 始终不出服务器。</p>
+        </article>
+
+        <!-- ===== 第二组：知识库 / 图像 / 语音 ===== -->
+        <div class="wy_td_chip">知识库 · 图像 · 语音</div>
+
+        <article class="wy_td_card">
+            <div class="wy_td_hd">
+                <span class="wy_td_no">3</span>
+                <div class="wy_td_hd_txt">
+                    <h2 class="wy_td_card_title">知识库问答（RAG）</h2>
+                    <p class="wy_td_desc">自己上传文档，后端解析切片并用 bge-m3 向量化入库，提问时先检索片段再交给模型作答</p>
+                </div>
+            </div>
+            <div class="wy_trace_img_box wy_td_shot">
+                <img src="img/trace/trace-03-kb.jpg" alt="知识库上传与问答" loading="lazy">
+            </div>
+            <p class="wy_td_result">实测：上传《中华美食街冬季新品与会员政策.pptx》，解析 426 字、切成 1 片、向量化成功；提问后命中文档内容，回答与原文一致。</p>
+        </article>
+
+        <article class="wy_td_card">
+            <div class="wy_td_hd">
+                <span class="wy_td_no">4</span>
+                <div class="wy_td_hd_txt">
+                    <h2 class="wy_td_card_title">图像识别</h2>
+                    <p class="wy_td_desc">上传图片，前端压到最长边 1024 像素后转 base64 交给后端，由视觉模型 Qwen3-VL-8B-Instruct 返回画面描述</p>
+                </div>
+            </div>
+            <div class="wy_trace_img_box wy_td_shot">
+                <img src="img/trace/trace-04-vision.jpg" alt="图像识别结果" loading="lazy">
+            </div>
+            <p class="wy_td_result">实测：上传邮轮照片，模型认出船身「爱达·魔都号」字样、蓝红龙形涂装、多层甲板与水面倒影，token 778。</p>
+        </article>
+
+        <article class="wy_td_card">
+            <div class="wy_td_hd">
+                <span class="wy_td_no">5</span>
+                <div class="wy_td_hd_txt">
+                    <h2 class="wy_td_card_title">语音识别</h2>
+                    <p class="wy_td_desc">上传音频或现场录音，以 multipart/form-data 交给后端转发七牛 /v1/audio/transcriptions，模型 Qwen-Audio-3.0-ASR-Flash</p>
+                </div>
+            </div>
+            <div class="wy_trace_img_box wy_td_shot">
+                <img src="img/trace/trace-05-asr.jpg" alt="语音识别结果" loading="lazy">
+            </div>
+            <p class="wy_td_result">实测：325 KB 音频识别为「你好，欢迎光临中华美食街。我们每天10点开始营业。」，耗时约 1.05 秒，无错字。</p>
+        </article>
+
+        <!-- ===== 页脚 ===== -->
+        <div class="wy_td_foot">
+            <span class="wy_td_foot_name">朱思冰 · 24001010915</span>
+            <span class="wy_td_foot_url" data-wy-url>读取地址…</span>
+        </div>
+    </div>
+
+    <!-- 点击截图看大图 -->
+    <div class="wy_zoom" id="wy_zoom">
+        <div class="wy_zoom_tip">点击任意位置关闭</div>
+        <img id="wy_zoomImg" alt="放大查看">
+    </div>
+
+    <script src="js/wy_url.js"></script>
+    <script src="js/wy_trace.js"></script>
+</body>
+
+</html>

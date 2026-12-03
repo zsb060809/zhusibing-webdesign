@@ -1,0 +1,272 @@
+/* ============================================================
+   姓名：朱思冰 | 学号：24001010915 | 时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash
+   文件名：wy_trace.css
+   用途：AI 应用测试结果页（trace.html）专用样式
+   版式：白底文档式，单栏居中，卡片承载截图
+   所有类名一律以 wy_ 开头
+   ============================================================ */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, "PingFang SC", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
+    background: #ffffff;
+    color: #1f2937;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+code {
+    font-family: "SF Mono", Consolas, "Courier New", monospace;
+    font-size: 0.93em;
+    background: rgba(15, 23, 42, .06);
+    padding: 1px 5px;
+    border-radius: 4px;
+}
+
+/* ============ 页面容器 ============ */
+.wy_td_wrap {
+    max-width: 790px;
+    margin: 0 auto;
+    padding: 40px 26px 88px;
+}
+
+/* ============ 顶部条 ============ */
+.wy_td_topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 36px;
+}
+
+.wy_td_back {
+    font-size: 14px;
+    color: #6b7280;
+    transition: color .18s;
+}
+
+.wy_td_back:hover {
+    color: #111827;
+}
+
+.wy_td_brand {
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 3px;
+    color: #12a06a;
+}
+
+/* ============ 标题 ============ */
+.wy_td_title {
+    font-size: 34px;
+    font-weight: 800;
+    line-height: 1.35;
+    color: #0f172a;
+    letter-spacing: -0.6px;
+    margin-bottom: 10px;
+}
+
+.wy_td_sub {
+    font-size: 14px;
+    color: #6b7280;
+    margin-bottom: 24px;
+}
+
+/* ============ 说明块 ============ */
+.wy_td_note {
+    background: #e9f7ef;
+    border-radius: 8px;
+    padding: 16px 18px;
+    font-size: 13.5px;
+    line-height: 1.95;
+    color: #374151;
+    margin-bottom: 6px;
+}
+
+.wy_td_note strong {
+    color: #0f172a;
+}
+
+.wy_td_note b {
+    font-weight: 600;
+    color: #111827;
+}
+
+.wy_td_note code {
+    background: rgba(20, 83, 45, .1);
+    color: #14532d;
+}
+
+/* ============ 分组小标签 ============ */
+.wy_td_chip {
+    display: inline-block;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: #374151;
+    background: #eef2f0;
+    border-radius: 6px;
+    padding: 5px 11px;
+    margin: 30px 0 13px;
+}
+
+/* ============ 卡片 ============ */
+.wy_td_card {
+    background: #ffffff;
+    border: 1px solid #e8ebee;
+    border-radius: 12px;
+    padding: 22px 22px 20px;
+    margin-bottom: 16px;
+}
+
+.wy_td_hd {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 15px;
+}
+
+.wy_td_no {
+    flex: 0 0 28px;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: #14532d;
+    color: #ffffff;
+    font-size: 13.5px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 2px;
+}
+
+.wy_td_hd_txt {
+    flex: 1;
+    min-width: 0;
+}
+
+.wy_td_card_title {
+    font-size: 17px;
+    font-weight: 700;
+    line-height: 1.55;
+    color: #0f172a;
+}
+
+.wy_td_desc {
+    font-size: 13px;
+    line-height: 1.8;
+    color: #6b7280;
+    margin-top: 5px;
+}
+
+/* ============ 截图 ============ */
+.wy_td_shot {
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    overflow: hidden;
+    background: #f9fafb;
+    cursor: zoom-in;
+    line-height: 0;
+}
+
+.wy_td_shot img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+/* ============ 结论行 ============ */
+.wy_td_result {
+    margin-top: 13px;
+    padding: 9px 13px;
+    font-size: 12.8px;
+    line-height: 1.85;
+    color: #4b5563;
+    background: #f9fafb;
+    border-left: 3px solid #d1d5db;
+    border-radius: 0 6px 6px 0;
+}
+
+/* ============ 页脚 ============ */
+.wy_td_foot {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 52px;
+    padding-top: 20px;
+    border-top: 1px solid #eef0f2;
+    font-size: 12.5px;
+    color: #9ca3af;
+}
+
+.wy_td_foot_url {
+    font-family: "SF Mono", Consolas, "Courier New", monospace;
+    color: #b0b7c0;
+}
+
+/* ============ 点图放大 ============ */
+.wy_zoom {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 999;
+    background: rgba(0, 0, 0, .86);
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+}
+
+.wy_zoom.wy_show {
+    display: flex;
+}
+
+.wy_zoom img {
+    max-width: 96vw;
+    max-height: 92vh;
+    border-radius: 6px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, .5);
+}
+
+.wy_zoom_tip {
+    position: absolute;
+    top: 16px;
+    left: 0;
+    right: 0;
+    text-align: center;
+    font-size: 13px;
+    color: rgba(255, 255, 255, .72);
+}
+
+/* ============ 窄屏 ============ */
+@media (max-width: 640px) {
+    .wy_td_wrap {
+        padding: 28px 16px 64px;
+    }
+
+    .wy_td_title {
+        font-size: 26px;
+    }
+
+    .wy_td_card {
+        padding: 17px 15px 15px;
+    }
+
+    .wy_td_card_title {
+        font-size: 15.5px;
+    }
+
+    .wy_td_note {
+        font-size: 13px;
+        line-height: 1.85;
+    }
+}
