@@ -1,0 +1,104 @@
+/* ==========================================================================
+   同花顺仿站（手机 App 版）—— 列表页共用样式（排行/自选/板块/资讯）
+   作者：24001010915 朱思冰
+   ========================================================================== */
+
+/* ---------- 第二行筛选 tab（字号更小） ---------- */
+.zhu-tabs.zhu-tabs-sub { border-top: 1px solid #f7f8f9; }
+.zhu-tabs.zhu-tabs-sub li { font-size: 13px; padding: 10px 10px 9px; }
+
+/* ---------- 排行序号 ---------- */
+.zhu-rank-no {
+  flex: 0 0 22px; text-align: center; font-size: 12px;
+  color: var(--zhu-text3); font-variant-numeric: tabular-nums;
+}
+.zhu-rank-no.zhu-top3 { color: var(--zhu-red); font-weight: 700; }
+
+/* ---------- 自选：添加区 ---------- */
+.zhu-watch-add { padding-bottom: 2px; }
+.zhu-watch-input { display: flex; gap: 8px; padding: 12px 14px 6px; align-items: center; }
+.zhu-wk-field { position: relative; flex: 1; }
+.zhu-wk-field input {
+  width: 100%; height: 38px; border: none; background: #f4f5f7;
+  border-radius: 19px; padding: 0 14px; font-size: 13px;
+}
+.zhu-watch-tip { font-size: 11px; color: var(--zhu-text3); padding: 0 14px 10px; }
+
+/* 行内删除按钮（自选） */
+.zhu-op-del {
+  flex: 0 0 auto; width: 26px; height: 26px; border-radius: 50%;
+  background: #f4f5f7; color: #a0a0a0; font-size: 15px; line-height: 1;
+  display: flex; align-items: center; justify-content: center; cursor: pointer; margin-left: 4px;
+}
+.zhu-op-del:hover { background: #ffeceb; color: var(--zhu-red); }
+
+/* 行内文字操作（后台等） */
+.zhu-op-link { color: var(--zhu-red); cursor: pointer; font-size: 13px; }
+.zhu-op-link.zhu-gray { color: var(--zhu-text3); }
+
+/* ---------- 板块热力图 ---------- */
+.zhu-heat-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; padding: 6px 14px 0; }
+.zhu-heat-cell { border-radius: 8px; padding: 12px 10px; color: #fff; cursor: pointer; }
+.zhu-heat-cell:active { opacity: .88; }
+.zhu-heat-cell h4 {
+  font-size: 13px; font-weight: 600; display: flex; justify-content: space-between;
+  align-items: baseline; gap: 6px;
+}
+.zhu-h-pct { font-size: 12px; font-weight: 700; }
+.zhu-heat-cell p {
+  font-size: 10px; opacity: .85; margin-top: 8px;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+/* 涨幅三档（越深涨幅越大） */
+.zhu-h-up1 { background: #d8241e; }
+.zhu-h-up2 { background: #ea4b45; }
+.zhu-h-up3 { background: #f5857f; }
+/* 跌幅三档 */
+.zhu-h-dn1 { background: #0a8a4e; }
+.zhu-h-dn2 { background: #22a86a; }
+.zhu-h-dn3 { background: #63c394; }
+
+/* ---------- 资讯行（左文右图） ---------- */
+.zhu-news-row {
+  display: flex; gap: 10px; padding: 12px 14px;
+  border-bottom: 1px solid #f4f5f6; align-items: flex-start;
+}
+.zhu-news-row:last-child { border-bottom: none; }
+.zhu-news-row:active { background: #fafafa; }
+.zhu-nr-main { flex: 1; min-width: 0; }
+.zhu-nr-main h4 {
+  font-size: 14px; font-weight: 600; line-height: 1.45; color: var(--zhu-text);
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+}
+.zhu-nr-sum {
+  font-size: 12px; color: var(--zhu-text2); margin-top: 5px;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.zhu-news-row p:last-child { font-size: 11px; color: var(--zhu-text3); margin-top: 7px; }
+.zhu-news-row p:last-child .zhu-tag { margin-right: 6px; }
+.zhu-nr-img { width: 88px; height: 62px; border-radius: 6px; object-fit: cover; flex: 0 0 auto; }
+
+/* ---------- 热门阅读列表 ---------- */
+.zhu-hot-list li {
+  display: flex; align-items: center; gap: 10px; padding: 11px 14px;
+  border-bottom: 1px solid #f4f5f6;
+}
+.zhu-hot-list li:last-child { border-bottom: none; }
+.zhu-hot-list li i { font-style: normal; flex: 0 0 18px; font-size: 13px; font-weight: 700; color: var(--zhu-text3); }
+.zhu-hot-list li:nth-child(1) i { color: #e2352f; }
+.zhu-hot-list li:nth-child(2) i { color: #f5a623; }
+.zhu-hot-list li:nth-child(3) i { color: #fa8c16; }
+.zhu-hot-title {
+  flex: 1; font-size: 13px; line-height: 1.45;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+}
+.zhu-hot-reads { font-size: 11px; color: var(--zhu-text3); flex: 0 0 auto; }
+
+/* ---------- 加载更多 ---------- */
+.zhu-load-more {
+  display: block; width: calc(100% - 28px); margin: 12px 14px;
+  height: 38px; border: none; background: #f4f5f7; color: var(--zhu-text2);
+  border-radius: 19px; font-size: 13px; cursor: pointer;
+}
+.zhu-load-more:hover { background: #eceef1; }
+.zhu-load-more:disabled { color: var(--zhu-text3); cursor: default; }

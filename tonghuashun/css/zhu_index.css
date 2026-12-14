@@ -1,0 +1,93 @@
+/* ==========================================================================
+   同花顺仿站（手机 App 版）—— 首页专用样式
+   作者：24001010915 朱思冰
+   ========================================================================== */
+
+/* ---------- 大盘指数：红色区域内的横向滑动卡片 ---------- */
+.zhu-idx-scroll {
+  display: flex; overflow-x: auto; gap: 8px;
+  padding: 10px 10px 12px; background: var(--zhu-red);
+  -webkit-overflow-scrolling: touch;
+}
+.zhu-idx-scroll::-webkit-scrollbar { display: none; }
+.zhu-idx-card {
+  flex: 0 0 auto; width: 106px; background: #fff; border-radius: 8px;
+  padding: 9px 6px; text-align: center;
+}
+.zhu-i-name { font-size: 11px; color: var(--zhu-text3); white-space: nowrap; }
+.zhu-i-price { display: block; font-size: 17px; font-weight: 700; margin: 5px 0 2px; font-variant-numeric: tabular-nums; }
+.zhu-i-pct { font-size: 12px; font-weight: 600; }
+.zhu-i-amt { display: block; font-size: 10px; color: #bbb; margin-top: 3px; }
+/* 涨跌比例条：canvas 绘制，宽 94px 由 CSS 缩放，高分屏下不模糊 */
+.zhu-i-bar { display: block; width: 94px; height: 20px; margin: 5px auto 0; }
+
+/* ---------- 快捷入口宫格 ---------- */
+.zhu-quick-grid { display: grid; grid-template-columns: repeat(3, 1fr); padding: 4px 0 8px; }
+.zhu-quick-grid a { display: flex; flex-direction: column; align-items: center; padding: 12px 0 8px; }
+.zhu-quick-grid a:active { background: #fafafa; }
+.zhu-q-icon {
+  width: 44px; height: 44px; border-radius: 13px;
+  display: flex; align-items: center; justify-content: center;
+}
+.zhu-q-icon svg { width: 23px; height: 23px; }
+.zhu-q-red    { background: #fff1f0; color: #e2352f; }
+.zhu-q-orange { background: #fff7e6; color: #fa8c16; }
+.zhu-q-blue   { background: #e6f4ff; color: #1890ff; }
+.zhu-q-green  { background: #f6ffed; color: #52c41a; }
+.zhu-q-purple { background: #f9f0ff; color: #722ed1; }
+.zhu-q-gray   { background: #f5f5f5; color: #666; }
+.zhu-quick-grid em { font-style: normal; font-size: 12px; color: var(--zhu-text2); margin-top: 7px; }
+
+/* ---------- 焦点轮播（App 圆角大图） ---------- */
+.zhu-carousel { position: relative; height: 152px; overflow: hidden; }
+.zhu-carousel-item { position: absolute; inset: 0; opacity: 0; transition: opacity .45s; }
+.zhu-carousel-item.zhu-on { opacity: 1; }
+.zhu-carousel-item img { width: 100%; height: 152px; object-fit: cover; display: block; }
+.zhu-carousel-cap {
+  position: absolute; left: 0; right: 0; bottom: 0; padding: 30px 12px 12px;
+  background: linear-gradient(transparent, rgba(0,0,0,.62)); color: #fff;
+}
+.zhu-carousel-cap h3 { font-size: 14px; font-weight: 600; margin-top: 5px; line-height: 1.35; }
+.zhu-carousel-dots { position: absolute; right: 12px; bottom: 12px; display: flex; gap: 4px; }
+.zhu-carousel-dots i { width: 6px; height: 6px; border-radius: 3px; background: rgba(255,255,255,.55); transition: width .25s; cursor: pointer; }
+.zhu-carousel-dots i.zhu-on { background: #fff; width: 14px; }
+
+/* ---------- 涨跌幅榜：卡片头部的两个切换按钮 ---------- */
+.zhu-card-hd h3.zhu-tab-btn {
+  font-size: 15px; font-weight: 700; padding-left: 8px; margin-right: 14px;
+  border-left: 3px solid transparent; color: var(--zhu-text3); cursor: pointer; line-height: 1.1;
+}
+.zhu-card-hd h3.zhu-tab-btn.zhu-on { color: var(--zhu-text); border-left-color: var(--zhu-red); }
+
+/* ---------- 7×24 快讯循环滚动 ---------- */
+.zhu-flash-box { height: 92px; overflow: hidden; padding: 2px 14px 6px; }
+.zhu-flash-box ul { transition: transform .5s ease; }
+.zhu-flash-box li {
+  font-size: 13px; padding: 7px 0; color: var(--zhu-text2); cursor: pointer;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.zhu-flash-box li b { color: var(--zhu-red); margin-right: 6px; font-weight: 600; }
+
+/* ---------- 热门板块横向 chip ---------- */
+.zhu-sector-strip { display: flex; overflow-x: auto; gap: 8px; padding: 2px 14px 10px; -webkit-overflow-scrolling: touch; }
+.zhu-sector-strip::-webkit-scrollbar { display: none; }
+.zhu-sector-chip {
+  flex: 0 0 auto; min-width: 124px; background: #fafbfc; border: 1px solid #f0f1f2;
+  border-radius: 8px; padding: 10px 12px; cursor: pointer;
+}
+.zhu-sector-chip h5 { font-size: 13px; font-weight: 600; display: flex; justify-content: space-between; gap: 10px; }
+.zhu-sector-chip h5 span { font-size: 12px; font-weight: 600; }
+.zhu-sector-chip p { font-size: 11px; color: var(--zhu-text3); margin-top: 5px; }
+
+/* ---------- 今日资讯行（左文右图） ---------- */
+.zhu-news-row { display: flex; gap: 10px; padding: 12px 14px; border-bottom: 1px solid #f4f5f6; align-items: center; }
+.zhu-news-row:last-child { border-bottom: none; }
+.zhu-news-row:active { background: #fafafa; }
+.zhu-nr-main { flex: 1; min-width: 0; }
+.zhu-nr-main h4 {
+  font-size: 14px; font-weight: 600; line-height: 1.4; color: var(--zhu-text);
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+}
+.zhu-nr-main p { font-size: 11px; color: var(--zhu-text3); margin-top: 7px; }
+.zhu-nr-main p .zhu-tag { margin-right: 6px; }
+.zhu-nr-img { width: 84px; height: 58px; border-radius: 6px; object-fit: cover; flex: 0 0 auto; }

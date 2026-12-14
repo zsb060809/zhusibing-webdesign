@@ -1,0 +1,92 @@
+/* ==========================================================================
+   同花顺仿站（手机 App 版）—— 个股详情 / 资讯正文样式
+   作者：24001010915 朱思冰
+   ========================================================================== */
+
+/* ======================== 个股：报价头 ======================== */
+.zhu-quote { padding: 14px 14px 12px; }
+.zhu-q-base h2 { font-size: 18px; font-weight: 700; display: flex; align-items: center; flex-wrap: wrap; gap: 6px; }
+.zhu-q-code { font-size: 13px; color: var(--zhu-text3); font-weight: 400; }
+.zhu-q-price { display: flex; align-items: flex-end; gap: 12px; margin: 10px 0 4px; }
+.zhu-q-price b { font-size: 36px; font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; }
+.zhu-q-sub { display: flex; gap: 12px; font-size: 15px; font-weight: 600; padding-bottom: 4px; }
+.zhu-q-time { font-size: 11px; color: var(--zhu-text3); }
+
+.zhu-q-stats {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 11px 6px;
+  margin-top: 14px; padding-top: 12px; border-top: 1px solid #f2f3f5;
+}
+.zhu-q-stats dl { font-size: 11px; color: var(--zhu-text3); }
+.zhu-q-stats dd { font-size: 13px; color: var(--zhu-text); margin-top: 3px; font-variant-numeric: tabular-nums; }
+
+/* ======================== 个股：图表 ======================== */
+.zhu-chart-tabs { display: flex; gap: 20px; padding: 12px 14px 0; }
+.zhu-chart-tabs span {
+  font-size: 14px; color: var(--zhu-text2); padding-bottom: 8px;
+  position: relative; cursor: pointer;
+}
+.zhu-chart-tabs span.zhu-on { color: var(--zhu-red); font-weight: 600; }
+.zhu-chart-tabs span.zhu-on::after {
+  content: ''; position: absolute; left: 50%; transform: translateX(-50%);
+  bottom: 0; width: 20px; height: 2px; background: var(--zhu-red); border-radius: 1px;
+}
+.zhu-ma-legend { display: flex; gap: 12px; padding: 8px 14px 0; font-size: 11px; }
+.zhu-ma-legend i { font-style: normal; }
+.zhu-ma5  { color: #f5a623; }
+.zhu-ma10 { color: #4a90d9; }
+.zhu-ma20 { color: #9b59b6; }
+
+.zhu-chart-wrap { position: relative; }
+.zhu-kline-canvas { display: block; width: 100%; }
+.zhu-chart-tip {
+  position: absolute; display: none; background: rgba(255,255,255,.97);
+  border: 1px solid var(--zhu-border); box-shadow: 0 2px 10px rgba(0,0,0,.12);
+  border-radius: 6px; padding: 8px 10px; font-size: 11px; line-height: 1.75;
+  pointer-events: none; z-index: 5; white-space: nowrap;
+}
+
+/* ======================== 个股：五档盘口 ======================== */
+.zhu-order-table { width: 100%; font-size: 12px; }
+.zhu-order-table tr { border-bottom: 1px solid #f7f8f9; }
+.zhu-order-table tr:last-child { border-bottom: none; }
+.zhu-order-table td { padding: 7px 0; }
+.zhu-order-table td:first-child { padding-left: 14px; color: var(--zhu-text3); width: 44px; }
+.zhu-order-table td:nth-child(2) { text-align: right; width: 66px; font-variant-numeric: tabular-nums; }
+.zhu-order-table td:nth-child(3) { text-align: right; width: 56px; color: var(--zhu-text2); }
+.zhu-order-table td:last-child { padding: 0 14px 0 10px; }
+.zhu-o-bar { height: 9px; border-radius: 2px; opacity: .8; }
+
+/* ======================== 个股：成交明细 ======================== */
+.zhu-trade-list li {
+  display: flex; align-items: center; padding: 7px 14px; font-size: 12px;
+  border-bottom: 1px solid #f7f8f9;
+}
+.zhu-trade-list li:last-child { border-bottom: none; }
+.zhu-trade-list li span:first-child { flex: 1; color: var(--zhu-text3); }
+.zhu-trade-list li span:nth-child(2) { flex: 1; text-align: center; font-variant-numeric: tabular-nums; }
+.zhu-trade-list li span:nth-child(3) { flex: 1; text-align: right; color: var(--zhu-text2); }
+.zhu-trade-list li span:last-child { flex: 0 0 26px; text-align: right; font-weight: 600; }
+
+/* ======================== 个股：公司概况（两列） ======================== */
+.zhu-profile-table { width: 100%; font-size: 13px; }
+.zhu-profile-table td { padding: 10px 14px; border-bottom: 1px solid #f4f5f6; }
+.zhu-profile-table tr:last-child td { border-bottom: none; }
+.zhu-profile-table td:first-child { color: var(--zhu-text3); width: 40%; }
+.zhu-profile-table td:last-child { text-align: right; font-weight: 600; font-variant-numeric: tabular-nums; }
+
+/* ======================== 资讯正文 ======================== */
+.zhu-article .zhu-card-bd { padding: 16px 16px 18px; }
+.zhu-art-title { font-size: 20px; font-weight: 700; line-height: 1.42; }
+.zhu-art-meta { font-size: 12px; color: var(--zhu-text3); margin: 10px 0 14px; }
+.zhu-art-img { width: 100%; height: 176px; object-fit: cover; border-radius: 8px; display: block; }
+.zhu-art-content { font-size: 15px; line-height: 1.85; color: #333; margin-top: 14px; }
+.zhu-art-content p { margin-bottom: 14px; text-align: justify; }
+.zhu-art-lead {
+  font-size: 14px; color: var(--zhu-text2); background: #fafbfc;
+  border-left: 3px solid var(--zhu-red); padding: 10px 12px; border-radius: 0 6px 6px 0;
+}
+.zhu-art-note { font-size: 12px; color: var(--zhu-text3); }
+.zhu-art-nav {
+  margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--zhu-border);
+  display: flex; justify-content: space-between; font-size: 13px; color: var(--zhu-red);
+}

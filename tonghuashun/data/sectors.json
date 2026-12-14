@@ -1,0 +1,146 @@
+[
+ {
+  "name": "光伏设备",
+  "changePct": 3.54,
+  "leadStock": "隆基绿能",
+  "leadPct": -0.79,
+  "upCount": 50,
+  "downCount": 16,
+  "amount": 790.26
+ },
+ {
+  "name": "汽车整车",
+  "changePct": 2.05,
+  "leadStock": "比亚迪",
+  "leadPct": 0.52,
+  "upCount": 50,
+  "downCount": 10,
+  "amount": 559.48
+ },
+ {
+  "name": "保险",
+  "changePct": 1.94,
+  "leadStock": "中国平安",
+  "leadPct": -0.1,
+  "upCount": 27,
+  "downCount": 16,
+  "amount": 407.41
+ },
+ {
+  "name": "软件开发",
+  "changePct": 1.78,
+  "leadStock": "金山办公",
+  "leadPct": -0.36,
+  "upCount": 18,
+  "downCount": 6,
+  "amount": 81.17
+ },
+ {
+  "name": "煤炭行业",
+  "changePct": 1.42,
+  "leadStock": "中国神华",
+  "leadPct": 1.47,
+  "upCount": 23,
+  "downCount": 22,
+  "amount": 480.51
+ },
+ {
+  "name": "医疗器械",
+  "changePct": 1.26,
+  "leadStock": "迈瑞医疗",
+  "leadPct": 0.83,
+  "upCount": 10,
+  "downCount": 47,
+  "amount": 652.91
+ },
+ {
+  "name": "半导体",
+  "changePct": 1.2,
+  "leadStock": "中芯国际",
+  "leadPct": -1.68,
+  "upCount": 14,
+  "downCount": 52,
+  "amount": 786.95
+ },
+ {
+  "name": "证券",
+  "changePct": 1.05,
+  "leadStock": "东方财富",
+  "leadPct": -1.04,
+  "upCount": 44,
+  "downCount": 23,
+  "amount": 466.96
+ },
+ {
+  "name": "银行",
+  "changePct": 0.62,
+  "leadStock": "招商银行",
+  "leadPct": 0.72,
+  "upCount": 26,
+  "downCount": 29,
+  "amount": 251.61
+ },
+ {
+  "name": "消费电子",
+  "changePct": 0.54,
+  "leadStock": "立讯精密",
+  "leadPct": 0.54,
+  "upCount": 54,
+  "downCount": 7,
+  "amount": 861.91
+ },
+ {
+  "name": "有色金属",
+  "changePct": 0.42,
+  "leadStock": "紫金矿业",
+  "leadPct": -1.14,
+  "upCount": 47,
+  "downCount": 18,
+  "amount": 336.64
+ },
+ {
+  "name": "电池",
+  "changePct": 0.34,
+  "leadStock": "宁德时代",
+  "leadPct": 2.44,
+  "upCount": 57,
+  "downCount": 13,
+  "amount": 670.88
+ },
+ {
+  "name": "白酒",
+  "changePct": 0.21,
+  "leadStock": "贵州茅台",
+  "leadPct": 0.44,
+  "upCount": 17,
+  "downCount": 52,
+  "amount": 595.98
+ },
+ {
+  "name": "家电行业",
+  "changePct": -0.38,
+  "leadStock": "美的集团",
+  "leadPct": -2.27,
+  "upCount": 24,
+  "downCount": 34,
+  "amount": 111.62
+ },
+ {
+  "name": "电力行业",
+  "changePct": -0.57,
+  "leadStock": "长江电力",
+  "leadPct": 0.06,
+  "upCount": 34,
+  "downCount": 7,
+  "amount": 317.62
+ },
+ {
+  "name": "通信服务",
+  "changePct": -2.31,
+  "leadStock": "中国电信",
+  "leadPct": -0.28,
+  "upCount": 34,
+  "downCount": 36,
+  "amount": 612.26
+ }
+]

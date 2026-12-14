@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<!-- 姓名：朱思冰 | 学号：24001010915 | 时间：2026-11-26 -->
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>登录 - 同花顺 - 24001010915朱思冰</title>
+<link rel="icon" type="image/svg+xml" href="img/favicon.svg">
+<link rel="stylesheet" href="css/zhu_global.css">
+<link rel="stylesheet" href="css/zhu_iconfont.css">
+<link rel="stylesheet" href="css/zhu_user.css">
+  <script src="js/zhu_mock.js"></script>
+</head>
+<body data-zhu-page="登录页">
+
+<div class="zhu-app zhu-login-app">
+
+  <header class="zhu-appbar">
+    <div class="zhu-ab-side">
+      <a class="zhu-ab-back" href="index.html" aria-label="返回">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 5l-7 7 7 7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+    </div>
+    <h1 class="zhu-ab-title">登录</h1>
+    <div class="zhu-ab-side zhu-right"><a class="zhu-ab-txt" href="register.html">注册</a></div>
+  </header>
+
+  <div class="zhu-login-head">
+    <div class="zhu-login-logo">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#e2352f"/><path d="M8 27 L16 17 L22 22 L32 11" stroke="#fff" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </div>
+    <h2>同花顺</h2>
+    <p>课程演示 · 账号登录</p>
+  </div>
+
+  <form class="zhu-login-form" id="zhuLoginForm" novalidate>
+    <div class="zhu-input-line">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="3.5"/><path d="M4.5 20a7.5 7.5 0 0115 0" stroke-linecap="round"/></svg>
+      <input type="text" id="zhuLoginAccount" placeholder="学号 / 手机号" autocomplete="username">
+    </div>
+    <div class="zhu-form-err" id="zhuErrAccount"></div>
+
+    <div class="zhu-input-line">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 018 0v3" stroke-linecap="round"/></svg>
+      <input type="password" id="zhuLoginPwd" placeholder="密码（6-16位）" autocomplete="current-password">
+    </div>
+    <div class="zhu-form-err" id="zhuErrPwd"></div>
+
+    <div class="zhu-input-line">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9h10M7 13h6" stroke-linecap="round"/></svg>
+      <input type="text" id="zhuLoginCaptcha" placeholder="图形验证码（不区分大小写）" maxlength="4" autocomplete="off">
+      <canvas class="zhu-captcha-cvs" id="zhuCaptchaCvs" width="96" height="34" title="点击刷新验证码"></canvas>
+    </div>
+    <div class="zhu-form-err" id="zhuErrCaptcha"></div>
+
+    <button class="zhu-btn" id="zhuLoginBtn" type="submit">登 录</button>
+    <p class="zhu-login-sub">演示账号：24001010915 / 24001010915（管理员）<br>普通账号：13800001001 / 123456<br>图形验证码点击图片可刷新</p>
+  </form>
+
+  <footer class="zhu-appfoot">
+    <p>本站为《高级网页设计 I》课程期末作品，仿同花顺 App 界面制作</p>
+    <p>制作：24001010915 朱思冰 · 大连东软信息学院</p>
+  </footer>
+
+</div>
+
+<script src="js/zhu_api.js"></script>
+<script src="js/zhu_common.js"></script>
+<script src="js/zhu_user.js"></script>
+</body>
+</html>

@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <!-- 学号：24001010915  姓名：朱思冰  页面：AI 知识库（文档上传与检索问答） -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>AI 知识库 - 同花顺</title>
+  <link rel="stylesheet" href="css/zhu_iconfont.css">
+  <link rel="icon" type="image/svg+xml" href="img/favicon.svg">
+<link rel="stylesheet" href="css/zhu_global.css">
+  <link rel="stylesheet" href="css/zhu_ai.css">
+  <script src="js/zhu_mock.js"></script>
+</head>
+<body>
+
+<div class="zhu-app">
+
+  <!-- ===== 顶部标题栏 ===== -->
+  <header class="zhu-appbar">
+    <div class="zhu-ab-side">
+      <a class="zhu-ab-back" href="ai.html">
+        <svg width="20" height="20" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </a>
+    </div>
+    <h1 class="zhu-ab-title">AI 知识库</h1>
+    <div class="zhu-ab-side zhu-right">
+      <a class="zhu-ab-txt" href="ai.html">AI 首页</a>
+    </div>
+  </header>
+
+  <!-- ===== 上传区 ===== -->
+  <label class="zhu-kb-drop" id="zhuKbDrop" for="zhuKbFile">
+    <div class="zhu-kb-drop-ico">↑</div>
+    <p>点击选择文件上传</p>
+    <p class="zhu-sub">支持 pdf / doc / docx / ppt / pptx / txt / md，单个不超过 20MB</p>
+    <input type="file" id="zhuKbFile" accept=".pdf,.doc,.docx,.ppt,.pptx,.txt,.md" hidden>
+  </label>
+
+  <div class="zhu-kb-loading" id="zhuKbLoading">正在解析文档并生成向量，请稍候…</div>
+
+  <!-- ===== 文件列表 ===== -->
+  <section class="zhu-card">
+    <div class="zhu-card-hd">
+      <h3>已入库文件</h3>
+      <span class="zhu-ab-txt" id="zhuKbStat">—</span>
+    </div>
+    <div id="zhuKbList">
+      <p style="padding:20px 14px;text-align:center;font-size:12px;color:#999;">加载中…</p>
+    </div>
+  </section>
+
+  <!-- ===== 知识库问答 ===== -->
+  <section class="zhu-card">
+    <div class="zhu-card-hd"><h3>基于知识库提问</h3></div>
+    <div style="padding:12px 14px 14px;">
+      <textarea class="zhu-sc-input-textarea" id="zhuKbQ" rows="2"
+        placeholder="比如：市盈率 10 倍以下多见于哪些行业？"
+        style="width:100%;border:1px solid #ebebeb;border-radius:8px;padding:9px 11px;font-size:13.5px;line-height:1.6;resize:vertical;color:#222;"></textarea>
+      <div style="display:flex;gap:8px;align-items:center;margin-top:10px;">
+        <span style="flex:1;font-size:11px;color:#999;">只依据已入库资料作答</span>
+        <button class="zhu-ai-send" id="zhuKbAsk" type="button" style="min-width:76px;">提问</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 回答结果 ===== -->
+  <section class="zhu-card" id="zhuKbAnswerCard" style="display:none;">
+    <div class="zhu-card-hd"><h3>回答</h3><span class="zhu-ab-txt" id="zhuKbAnswerMeta"></span></div>
+    <div style="padding:12px 14px 14px;">
+      <div class="zhu-bubble" id="zhuKbAnswer" style="box-shadow:none;background:#f9f9fb;width:100%;"></div>
+      <div id="zhuKbHits" style="margin-top:10px;"></div>
+    </div>
+  </section>
+
+  <footer class="zhu-appfoot">
+    <p>文档解析：docx 用 mammoth / doc 用 word-extractor / pptx 用 adm-zip / pdf 用 pdf-parse</p>
+    <p>向量模型 BAAI/bge-m3 · 切片 500 字、重叠 80 字 · 混合检索（向量 0.8 + 关键词 0.2）</p>
+    <p>制作：24001010915 朱思冰</p>
+  </footer>
+
+</div>
+
+<script src="js/zhu_api.js"></script>
+<script src="js/zhu_common.js"></script>
+<script src="js/zhu_ai_kb.js"></script>
+</body>
+</html>

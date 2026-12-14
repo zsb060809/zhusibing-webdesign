@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <!-- 学号：24001010915  姓名：朱思冰  页面：AI 智能选股（Harness 结构化输出） -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>AI 智能选股 - 同花顺</title>
+  <link rel="stylesheet" href="css/zhu_iconfont.css">
+  <link rel="icon" type="image/svg+xml" href="img/favicon.svg">
+<link rel="stylesheet" href="css/zhu_global.css">
+  <link rel="stylesheet" href="css/zhu_ai.css">
+  <script src="js/zhu_mock.js"></script>
+</head>
+<body>
+
+<div class="zhu-app">
+
+  <!-- ===== 顶部标题栏 ===== -->
+  <header class="zhu-appbar">
+    <div class="zhu-ab-side">
+      <a class="zhu-ab-back" href="ai.html">
+        <svg width="20" height="20" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </a>
+    </div>
+    <h1 class="zhu-ab-title">AI 智能选股</h1>
+    <div class="zhu-ab-side zhu-right">
+      <a class="zhu-ab-txt" href="ai.html">AI 首页</a>
+    </div>
+  </header>
+
+  <!-- ===== 自然语言输入 ===== -->
+  <div class="zhu-sc-input">
+    <textarea id="zhuScText" placeholder="用一句话描述选股条件，例如：帮我找市盈率低于 20 且今天上涨的白酒股，按涨幅排序"></textarea>
+    <div class="zhu-sc-actions">
+      <span class="zhu-sc-hint">自然语言 → 结构化条件 → 在 36 只模拟股票上执行</span>
+      <button class="zhu-ai-send" id="zhuScGo" type="button">开始筛选</button>
+    </div>
+  </div>
+
+  <!-- ===== 示例条件 ===== -->
+  <div style="display:flex;flex-wrap:wrap;gap:7px;margin:0 12px 12px;">
+    <button class="zhu-ai-chip" type="button">市盈率低于 15 的银行股</button>
+    <button class="zhu-ai-chip" type="button">今天跌得最多的 5 只</button>
+    <button class="zhu-ai-chip" type="button">振幅大于 3% 且换手率超过 5%</button>
+    <button class="zhu-ai-chip" type="button">市值 5000 亿以上的白酒和半导体</button>
+  </div>
+
+  <!-- ===== 解析出的条件 ===== -->
+  <div class="zhu-sc-plan" id="zhuScPlan">
+    <h4>AI 解析出的筛选条件</h4>
+    <div class="zhu-sc-tags" id="zhuScTags"></div>
+    <div id="zhuScFallback"></div>
+  </div>
+
+  <!-- ===== 结果 ===== -->
+  <div class="zhu-sc-table" id="zhuScTable"></div>
+
+  <!-- ===== 结构说明 ===== -->
+  <details class="zhu-sc-schema" id="zhuScSchemaBox">
+    <summary>查看约定的 JSON 结构（Harness 的第一步）</summary>
+    <pre id="zhuScSchema">加载中…</pre>
+  </details>
+
+  <footer class="zhu-appfoot">
+    <p>实现方式：先定义 JSON 结构 → 少样本提示词 → 后端字段与取值校验 → 失败重试一次 → 仍失败则兜底</p>
+    <p>制作：24001010915 朱思冰</p>
+  </footer>
+
+</div>
+
+<script src="js/zhu_api.js"></script>
+<script src="js/zhu_common.js"></script>
+<script src="js/zhu_ai_screen.js"></script>
+</body>
+</html>

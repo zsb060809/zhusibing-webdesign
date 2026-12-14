@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<!-- 24001010915 朱思冰 · 《高级网页设计I》期末作品：同花顺仿站（手机 App 版） -->
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>同花顺 - 24001010915朱思冰</title>
+<link rel="icon" type="image/svg+xml" href="img/favicon.svg">
+<link rel="stylesheet" href="css/zhu_global.css">
+<link rel="stylesheet" href="css/zhu_iconfont.css">
+<link rel="stylesheet" href="css/zhu_index.css">
+  <link rel="stylesheet" href="css/zhu_ai.css">
+  <script src="js/zhu_mock.js"></script>
+</head>
+<body data-zhu-page="行情首页">
+
+<div class="zhu-app">
+
+  <!-- ===== App 顶栏：Logo + 搜索（红色） ===== -->
+  <header class="zhu-appbar zhu-bar-red">
+    <span class="zhu-bar-logo">同花顺</span>
+    <div class="zhu-app-search">
+      <svg class="zhu-s-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <circle cx="11" cy="11" r="7"/><path d="M16.5 16.5L21 21" stroke-linecap="round"/>
+      </svg>
+      <input id="zhuSearchInput" type="text" placeholder="搜索股票代码 / 名称" autocomplete="off">
+      <button id="zhuSearchBtn" class="zhu-search-btn" type="button" aria-label="搜索">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5L21 21" stroke-linecap="round"/></svg>
+      </button>
+      <ul class="zhu-search-list" id="zhuSearchList"></ul>
+    </div>
+  </header>
+
+  <!-- ===== 大盘指数（横向滑动卡片，每 3 秒模拟刷新） ===== -->
+  <div class="zhu-idx-scroll" id="zhuTickerList"></div>
+
+  <!-- ===== 快捷入口宫格 ===== -->
+  <section class="zhu-card">
+    <div class="zhu-quick-grid">
+      <a href="zixuan.html">
+        <span class="zhu-q-icon zhu-q-red"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l2.6 5.6 6.1.8-4.5 4.2 1.2 6-5.4-3-5.4 3 1.2-6L3.3 9.4l6.1-.8L12 3z" stroke-linejoin="round"/></svg></span>
+        <em>自选</em>
+      </a>
+      <a href="hangqing.html">
+        <span class="zhu-q-icon zhu-q-orange"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20V11M10 20V5M16 20v-7M22 20H2" stroke-linecap="round"/></svg></span>
+        <em>排行</em>
+      </a>
+      <a href="bankuai.html">
+        <span class="zhu-q-icon zhu-q-blue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg></span>
+        <em>板块</em>
+      </a>
+      <a href="news.html">
+        <span class="zhu-q-icon zhu-q-green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9h10M7 13h7M7 17h4" stroke-linecap="round"/></svg></span>
+        <em>资讯</em>
+      </a>
+      <a href="gupiao.html?code=600519">
+        <span class="zhu-q-icon zhu-q-purple"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 17l5-6 4 3 5-8" stroke-linecap="round" stroke-linejoin="round"/><path d="M21 6h-4m4 0v4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        <em>个股</em>
+      </a>
+      <a href="wode.html">
+        <span class="zhu-q-icon zhu-q-gray"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="3.5"/><path d="M4.5 20a7.5 7.5 0 0115 0" stroke-linecap="round"/></svg></span>
+        <em>我的</em>
+      </a>
+    </div>
+  </section>
+
+  <!-- ===== 焦点轮播 ===== -->
+  <section class="zhu-card">
+    <div class="zhu-carousel" id="zhuCarousel">
+      <div class="zhu-carousel-item zhu-on">
+        <a href="article.html?id=1"><img src="img/banner/banner1.jpg" alt="市场综述">
+          <div class="zhu-carousel-cap"><span class="zhu-tag">盘面</span><h3>三大指数收涨 半导体全天领涨</h3></div>
+        </a>
+      </div>
+      <div class="zhu-carousel-item">
+        <a href="article.html?id=3"><img src="img/banner/banner2.jpg" alt="宏观经济">
+          <div class="zhu-carousel-cap"><span class="zhu-tag">宏观</span><h3>前三季度GDP同比增长5.2%</h3></div>
+        </a>
+      </div>
+      <div class="zhu-carousel-item">
+        <a href="article.html?id=10"><img src="img/banner/banner3.jpg" alt="产业动态">
+          <div class="zhu-carousel-cap"><span class="zhu-tag">行业</span><h3>AI算力需求持续旺盛</h3></div>
+        </a>
+      </div>
+      <div class="zhu-carousel-dots" id="zhuCarouselDots"></div>
+    </div>
+  </section>
+
+  <!-- ===== 涨跌幅榜（tab 切换） ===== -->
+  <section class="zhu-card">
+    <div class="zhu-card-hd">
+      <h3 id="zhuRankTabUp" class="zhu-tab-btn zhu-on">涨幅榜</h3>
+      <h3 id="zhuRankTabDown" class="zhu-tab-btn">跌幅榜</h3>
+      <a class="zhu-more" href="hangqing.html">更多 ›</a>
+    </div>
+    <div class="zhu-card-bd" id="zhuRankMiniBody"></div>
+  </section>
+
+  <!-- ===== 热门板块（横向滑动） ===== -->
+  <section class="zhu-card">
+    <div class="zhu-card-hd"><h3>热门板块</h3><a class="zhu-more" href="bankuai.html">更多 ›</a></div>
+    <div class="zhu-card-bd">
+      <div class="zhu-sector-strip" id="zhuSectorStrip"></div>
+    </div>
+  </section>
+
+  <!-- ===== 我的自选 ===== -->
+  <section class="zhu-card">
+    <div class="zhu-card-hd"><h3>我的自选</h3><a class="zhu-more" href="zixuan.html">管理 ›</a></div>
+    <div class="zhu-card-bd" id="zhuMiniWatch"></div>
+  </section>
+
+  <!-- ===== 7×24 快讯（循环滚动） ===== -->
+  <section class="zhu-card">
+    <div class="zhu-card-hd"><h3>7×24 快讯</h3><a class="zhu-more" href="news.html">更多 ›</a></div>
+    <div class="zhu-card-bd">
+      <div class="zhu-flash-box" id="zhuFlashBox"><ul id="zhuFlashList"></ul></div>
+    </div>
+  </section>
+
+  <!-- ===== AI 能力入口 ===== -->
+  <a class="zhu-ai-entry" href="ai.html">
+    <div class="zhu-ai-entry-icon">◎</div>
+    <div class="zhu-ai-entry-txt">
+      <strong>AI 投研助手</strong>
+      <span>多轮对话 · 知识库问答 · 一句话选股</span>
+    </div>
+    <div class="zhu-ai-entry-arrow">›</div>
+  </a>
+
+  <!-- ===== 今日资讯 ===== -->
+  <section class="zhu-card">
+    <div class="zhu-card-hd"><h3>今日资讯</h3><a class="zhu-more" href="news.html">更多 ›</a></div>
+    <div class="zhu-card-bd" id="zhuNewsGrid"></div>
+  </section>
+
+  <!-- ===== 底部说明 ===== -->
+  <footer class="zhu-appfoot">
+    <p class="zhu-flink"><a href="hangqing.html">行情排行</a><a href="bankuai.html">行业板块</a><a href="admin.html">后台管理</a></p>
+    <p>本站为《高级网页设计 I》课程期末作品，仿同花顺 App 界面制作</p>
+    <p>行情数据均为本地模拟数据，仅用于教学演示，不构成投资建议</p>
+    <p>制作：24001010915 朱思冰 · 大连东软信息学院</p>
+  </footer>
+
+  <!-- ===== 底部 Tab 导航 ===== -->
+  <nav class="zhu-tabbar">
+    <a href="index.html" class="zhu-on">
+      <i class="zhu-if zhu-if-hangqing" aria-hidden="true"></i>
+      <span>行情</span>
+    </a>
+    <a href="zixuan.html">
+      <i class="zhu-if zhu-if-zixuan" aria-hidden="true"></i>
+      <span>自选</span>
+    </a>
+    <a href="hangqing.html">
+      <i class="zhu-if zhu-if-paihang" aria-hidden="true"></i>
+      <span>排行</span>
+    </a>
+    <a href="news.html">
+      <i class="zhu-if zhu-if-zixun" aria-hidden="true"></i>
+      <span>资讯</span>
+    </a>
+    <a href="wode.html">
+      <i class="zhu-if zhu-if-wode" aria-hidden="true"></i>
+      <span>我的</span>
+    </a>
+  </nav>
+
+</div>
+
+<button class="zhu-backtop" id="zhuBackTop" aria-label="回到顶部">
+  <svg width="18" height="18" viewBox="0 0 24 24"><path d="M12 4l7 8h-4.5v8h-5v-8H5z" fill="currentColor"/></svg>
+</button>
+
+<script src="js/zhu_api.js"></script>
+<script src="js/zhu_common.js"></script>
+<script src="js/zhu_index.js"></script>
+</body>
+</html>

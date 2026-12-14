@@ -1,0 +1,90 @@
+/* ==========================================================================
+   同花顺仿站（手机 App 版）—— 个人中心 / 登录 / 后台样式
+   作者：24001010915 朱思冰
+   ========================================================================== */
+
+/* ======================== 个人中心：用户卡片 ======================== */
+.zhu-user-card2 {
+  display: flex; align-items: center; gap: 14px; padding: 20px 16px;
+  background: linear-gradient(135deg, #e2352f, #f0594e);
+}
+.zhu-user-card2 img {
+  width: 58px; height: 58px; border-radius: 50%;
+  border: 2px solid rgba(255,255,255,.65); flex: 0 0 auto;
+}
+.zhu-user-card2 h3 { color: #fff; font-size: 18px; font-weight: 700; }
+.zhu-user-card2 p { color: rgba(255,255,255,.85); font-size: 12px; margin-top: 3px; line-height: 1.5; }
+.zhu-logout {
+  margin-left: auto; background: rgba(255,255,255,.2); color: #fff;
+  border: 1px solid rgba(255,255,255,.5); border-radius: 15px;
+  height: 30px; padding: 0 14px; font-size: 12px; cursor: pointer; flex: 0 0 auto;
+}
+.zhu-logout:hover { background: rgba(255,255,255,.32); }
+
+/* ======================== 设置行 ======================== */
+.zhu-set-row {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  padding: 13px 14px; border-bottom: 1px solid #f4f5f6;
+}
+.zhu-set-row:last-child { border-bottom: none; }
+.zhu-set-label { font-size: 14px; color: var(--zhu-text); flex: 0 0 auto; }
+.zhu-set-ctrl { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; justify-content: flex-end; }
+.zhu-set-ctrl select {
+  height: 34px; border: 1px solid #e0e0e0; border-radius: 6px;
+  padding: 0 8px; font-size: 13px; background: #fff;
+}
+.zhu-radio { display: flex; align-items: center; gap: 4px; font-size: 13px; color: var(--zhu-text2); }
+.zhu-radio input { accent-color: var(--zhu-red); }
+
+/* ======================== 最近浏览 ======================== */
+.zhu-history-list li {
+  display: flex; justify-content: space-between; gap: 10px;
+  padding: 11px 14px; font-size: 13px; border-bottom: 1px solid #f4f5f6;
+}
+.zhu-history-list li:last-child { border-bottom: none; }
+.zhu-h-time { font-size: 11px; color: var(--zhu-text3); flex: 0 0 auto; }
+
+/* ======================== 登录页 ======================== */
+.zhu-login-app { background: #fff; }
+.zhu-login-head { text-align: center; padding: 34px 0 26px; }
+.zhu-login-logo { display: flex; justify-content: center; margin-bottom: 14px; }
+.zhu-login-logo svg { width: 64px; height: 64px; }
+.zhu-login-head h2 { font-size: 22px; font-weight: 700; color: var(--zhu-red); letter-spacing: 2px; }
+.zhu-login-head p { font-size: 12px; color: var(--zhu-text3); margin-top: 8px; }
+.zhu-login-form { padding: 6px 24px 0; }
+.zhu-login-form .zhu-input-line svg { width: 20px; height: 20px; color: #bbb; flex: 0 0 auto; }
+.zhu-login-form .zhu-input-line input { font-size: 15px; }
+.zhu-login-form .zhu-btn { margin-top: 24px; }
+.zhu-login-sub { font-size: 11px; color: var(--zhu-text3); text-align: center; margin-top: 16px; line-height: 1.9; }
+.zhu-captcha-cvs { border-radius: 6px; border: 1px solid var(--zhu-border); flex: 0 0 auto; cursor: pointer; }
+
+/* 登录页的错误提示（下行对齐，无左侧标签） */
+.zhu-form-err { margin: 2px 0 0 30px; }
+
+/* ======================== 后台管理 ======================== */
+.zhu-admin-pane { display: none; }
+.zhu-admin-pane.zhu-on { display: block; }
+
+.zhu-stat-cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; padding: 10px; }
+.zhu-stat-card {
+  background: #fff; border-radius: 10px; padding: 14px;
+  box-shadow: 0 1px 3px rgba(0,0,0,.04);
+}
+.zhu-stat-card b { font-size: 20px; font-weight: 700; color: var(--zhu-red); }
+.zhu-stat-card p { font-size: 11px; color: var(--zhu-text3); margin-top: 6px; }
+
+.zhu-admin-toolbar { display: flex; gap: 8px; padding: 12px 14px 4px; align-items: center; }
+.zhu-admin-toolbar input[type="text"] {
+  flex: 1; min-width: 0; height: 34px; border: 1px solid #e0e0e0;
+  border-radius: 17px; padding: 0 12px; font-size: 13px;
+}
+.zhu-toolbar-info { font-size: 11px; color: var(--zhu-text3); padding: 0 14px 8px; }
+.zhu-adm-title { font-size: 14px; font-weight: 600; }
+.zhu-adm-reads { font-size: 11px; color: var(--zhu-text3); flex: 0 0 auto; }
+.zhu-adm-row .zhu-op-link { flex: 0 0 auto; margin-left: 12px; }
+
+/* 模态框内多行文本框 */
+.zhu-modal-bd textarea {
+  flex: 1; border: 1px solid #e0e0e0; border-radius: 6px;
+  padding: 8px 10px; font-size: 13px; resize: vertical; line-height: 1.6;
+}

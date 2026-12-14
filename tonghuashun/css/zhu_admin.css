@@ -1,0 +1,213 @@
+/* ==========================================================================
+   朱思冰 24001010915 —— 后台管理页专用样式（zhu_admin.css）
+   覆盖：统计卡片、ECharts 图表容器、实体表格、分页器
+   命名规则：全部以 zhu- / zhu-adm- 开头
+   ========================================================================== */
+
+/* ======================== 顶部身份 ======================== */
+.zhu-ab-txt { font-size: 12px; color: rgba(255, 255, 255, .9); }
+
+/* ======================== 统计卡片 ======================== */
+.zhu-stat-cards {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+  padding: 12px;
+}
+.zhu-stat-card {
+  background: #fff;
+  border-radius: 10px;
+  padding: 14px 12px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, .05);
+  border-left: 3px solid var(--zhu-red);
+}
+.zhu-stat-card b {
+  display: block;
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--zhu-text);
+  line-height: 1.3;
+}
+.zhu-stat-card span {
+  display: block;
+  font-size: 11px;
+  color: var(--zhu-text3);
+  margin-top: 3px;
+}
+
+/* ======================== 图表卡片 ======================== */
+.zhu-chart-card {
+  background: #fff;
+  margin: 0 12px 12px;
+  padding: 14px 10px 8px;
+  border-radius: 10px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, .05);
+}
+.zhu-chart-card h3 {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--zhu-text);
+  padding: 0 4px 8px;
+  border-bottom: 1px solid #f2f3f5;
+  margin-bottom: 6px;
+}
+.zhu-chart { width: 100%; height: 200px; }
+.zhu-chart.zhu-chart-sq { height: 190px; }
+.zhu-chart-row {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0;
+}
+.zhu-chart-note {
+  font-size: 11px;
+  color: var(--zhu-text3);
+  text-align: center;
+  padding: 0 12px 16px;
+  line-height: 1.7;
+}
+
+/* ======================== 实体工具栏 ======================== */
+.zhu-adm-toolbar {
+  display: flex;
+  gap: 8px;
+  padding: 12px 12px 6px;
+  align-items: center;
+}
+.zhu-adm-toolbar input {
+  flex: 1;
+  height: 34px;
+  border: 1px solid #e2e4e8;
+  border-radius: 17px;
+  padding: 0 14px;
+  font-size: 13px;
+  background: #fff;
+  outline: none;
+  transition: border-color .2s ease;
+}
+.zhu-adm-toolbar input:focus { border-color: var(--zhu-red); }
+
+/* ======================== 实体表格 ======================== */
+.zhu-adm-table {
+  background: #fff;
+  margin: 0 12px;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, .05);
+}
+.zhu-adm-tr {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 12px;
+  border-bottom: 1px solid #f4f5f6;
+}
+.zhu-adm-tr:last-child { border-bottom: none; }
+.zhu-adm-td-main { flex: 1; min-width: 0; }
+.zhu-adm-td-main b {
+  display: block;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--zhu-text);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.zhu-adm-td-main span {
+  display: block;
+  font-size: 11px;
+  color: var(--zhu-text3);
+  margin-top: 3px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.zhu-adm-op {
+  font-size: 12px;
+  color: var(--zhu-red);
+  padding: 4px 6px;
+  cursor: pointer;
+  flex: 0 0 auto;
+  border-radius: 4px;
+  transition: background-color .2s ease;
+}
+.zhu-adm-op:hover { background: #fdeeed; }
+.zhu-adm-op.zhu-adm-op-del { color: var(--zhu-text3); }
+.zhu-adm-op.zhu-adm-op-del:hover { background: #f4f5f6; }
+.zhu-adm-badge {
+  display: inline-block;
+  font-size: 10px;
+  padding: 1px 6px;
+  border-radius: 8px;
+  background: #fdeeed;
+  color: var(--zhu-red);
+  margin-left: 4px;
+  vertical-align: 1px;
+}
+.zhu-adm-badge.zhu-adm-badge-gray { background: #f0f1f3; color: var(--zhu-text3); }
+
+/* ======================== 分页器 ======================== */
+.zhu-pager {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 14px 12px 20px;
+  flex-wrap: wrap;
+}
+.zhu-pager button {
+  min-width: 32px;
+  height: 30px;
+  padding: 0 10px;
+  border: 1px solid #e2e4e8;
+  background: #fff;
+  border-radius: 6px;
+  font-size: 12px;
+  color: var(--zhu-text2);
+  cursor: pointer;
+  transition: all .2s ease;
+}
+.zhu-pager button:hover:not(:disabled) { border-color: var(--zhu-red); color: var(--zhu-red); }
+.zhu-pager button.zhu-on {
+  background: var(--zhu-red);
+  border-color: var(--zhu-red);
+  color: #fff;
+}
+.zhu-pager button:disabled { opacity: .4; cursor: not-allowed; }
+.zhu-pager span { font-size: 12px; color: var(--zhu-text3); padding: 0 4px; }
+
+/* ======================== 弹窗表单 ======================== */
+.zhu-adm-field { margin-bottom: 12px; }
+.zhu-adm-field label {
+  display: block;
+  font-size: 12px;
+  color: var(--zhu-text2);
+  margin-bottom: 5px;
+}
+.zhu-adm-field input,
+.zhu-adm-field select,
+.zhu-adm-field textarea {
+  width: 100%;
+  border: 1px solid #e2e4e8;
+  border-radius: 6px;
+  padding: 8px 10px;
+  font-size: 13px;
+  font-family: inherit;
+  color: var(--zhu-text);
+  background: #fff;
+  outline: none;
+  transition: border-color .2s ease;
+}
+.zhu-adm-field input:focus,
+.zhu-adm-field select:focus,
+.zhu-adm-field textarea:focus { border-color: var(--zhu-red); }
+.zhu-adm-field textarea { resize: vertical; min-height: 80px; line-height: 1.6; }
+.zhu-adm-field-hint { font-size: 11px; color: var(--zhu-text3); margin-top: 4px; }
+
+/* 空状态 */
+.zhu-empty {
+  text-align: center;
+  font-size: 13px;
+  color: var(--zhu-text3);
+  padding: 28px 12px;
+}
+.zhu-empty a { color: var(--zhu-red); }

@@ -1,0 +1,286 @@
+/* ==========================================================================
+   同花顺仿站（手机 App 版）全局样式 —— 高级网页设计I 期末作品
+   作者：24001010915 朱思冰
+   说明：布局选择器均以姓名拼音 zhu 开头（zhu-app / zhu-appbar / zhu-tabbar 等）
+   布局：移动端 App 形态——顶部标题栏 + 内容区 + 底部 5 个 Tab 导航
+   ========================================================================== */
+
+/* ---- 全局变量：品牌红、涨跌色（中国习惯红涨绿跌） ---- */
+:root {
+  --zhu-red: #e2352f;          /* 品牌主色 */
+  --zhu-red-dark: #c22420;
+  --zhu-up: #e0332e;           /* 上涨-红 */
+  --zhu-down: #0da35e;         /* 下跌-绿 */
+  --zhu-flat-c: #999;          /* 平盘-灰 */
+  --zhu-text: #222;
+  --zhu-text2: #666;
+  --zhu-text3: #999;
+  --zhu-border: #ebebeb;
+  --zhu-bg: #f4f5f7;
+  --zhu-bar: 44px;             /* 顶部标题栏高度 */
+  --zhu-tab: 56px;             /* 底部 Tab 栏高度 */
+}
+
+/* 用户在"我的"页切换为绿涨红跌时，body 挂 zhu-swap 类整站生效 */
+body.zhu-swap { --zhu-up: #0da35e; --zhu-down: #e0332e; }
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  font: 14px/1.5 "PingFang SC", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
+  color: var(--zhu-text);
+  background: #e8eaee;   /* 电脑端预览时的"桌面"背景色 */
+}
+
+a { color: inherit; text-decoration: none; }
+a:hover { color: var(--zhu-red); }
+ul, ol { list-style: none; }
+button, input, select, textarea { font-family: inherit; outline: none; -webkit-appearance: none; }
+table { border-collapse: collapse; }
+
+/* ======================== App 手机容器 ======================== */
+/* 手机屏幕宽度 480px 居中；手机上铺满，电脑上呈现为居中的手机界面 */
+.zhu-app {
+  max-width: 480px;
+  margin: 0 auto;
+  min-height: 100vh;
+  background: var(--zhu-bg);
+  position: relative;
+  padding-bottom: var(--zhu-tab);
+  box-shadow: 0 0 30px rgba(0,0,0,.08);
+}
+
+.zhu-wrap { max-width: 480px; margin: 0 auto; }
+.zhu-up   { color: var(--zhu-up); }
+.zhu-down { color: var(--zhu-down); }
+.zhu-flat { color: var(--zhu-text2); }
+
+/* ======================== 顶部标题栏（App 导航栏） ======================== */
+.zhu-appbar {
+  position: sticky; top: 0; z-index: 80;
+  height: var(--zhu-bar); background: #fff;
+  display: flex; align-items: center; padding: 0 12px;
+  border-bottom: 1px solid var(--zhu-border);
+}
+.zhu-ab-side { width: 60px; display: flex; align-items: center; }
+.zhu-ab-side.zhu-right { justify-content: flex-end; }
+.zhu-ab-title { flex: 1; text-align: center; font-size: 17px; font-weight: 600; }
+.zhu-ab-back { display: flex; align-items: center; color: var(--zhu-text); font-size: 14px; }
+.zhu-ab-back svg { width: 20px; height: 20px; }
+.zhu-ab-txt { font-size: 13px; color: var(--zhu-text2); }
+
+/* 首页红色顶栏：Logo + 搜索框 */
+.zhu-appbar.zhu-bar-red { background: var(--zhu-red); border-bottom: none; }
+.zhu-bar-logo { color: #fff; font-size: 18px; font-weight: 700; letter-spacing: 1px; padding-right: 10px; }
+
+/* 首页搜索：位于红色顶栏内的圆角白条 */
+.zhu-app-search { position: relative; flex: 1; }
+.zhu-app-search input {
+  width: 100%; height: 32px; border: none; border-radius: 16px;
+  background: rgba(255,255,255,.92); padding: 0 34px 0 32px; font-size: 13px; color: var(--zhu-text);
+}
+.zhu-app-search input::placeholder { color: #b0b0b0; }
+.zhu-app-search .zhu-s-icon {
+  position: absolute; left: 11px; top: 8px; width: 16px; height: 16px; color: #b0b0b0; pointer-events: none;
+}
+/* 搜索按钮：嵌在搜索框内右侧的小图标按钮（避免被挤成细条溢出顶栏） */
+.zhu-search-btn {
+  position: absolute; right: 3px; top: 3px; width: 30px; height: 26px; padding: 0;
+  border: none; background: transparent; color: #9a9a9a; cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+}
+.zhu-search-btn svg { width: 16px; height: 16px; }
+.zhu-search-btn:hover { color: var(--zhu-red); }
+.zhu-app-search .zhu-search-list { top: 36px; border-radius: 8px; }
+
+/* 搜索联想下拉 */
+.zhu-search-list {
+  position: absolute; top: 38px; left: 0; right: 0; background: #fff;
+  border: 1px solid var(--zhu-border); box-shadow: 0 4px 12px rgba(0,0,0,.08);
+  display: none; z-index: 99; max-height: 280px; overflow: auto;
+}
+.zhu-search-list li { display: flex; padding: 10px 14px; font-size: 14px; cursor: pointer; gap: 8px; align-items: baseline; border-bottom: 1px solid #f5f5f5; }
+.zhu-search-list li:hover { background: #fff3f2; }
+.zhu-search-list .zhu-s-code { color: var(--zhu-text3); font-size: 12px; width: 52px; }
+.zhu-search-list .zhu-s-name { flex: 1; }
+.zhu-search-list .zhu-s-pct { font-weight: 600; font-size: 13px; }
+
+/* ======================== 底部 Tab 导航 ======================== */
+.zhu-tabbar {
+  position: fixed; bottom: 0; left: 50%; transform: translateX(-50%);
+  width: 100%; max-width: 480px; height: var(--zhu-tab);
+  background: #fff; border-top: 1px solid var(--zhu-border);
+  display: flex; z-index: 90; padding-bottom: env(safe-area-inset-bottom);
+}
+.zhu-tabbar a {
+  flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  font-size: 11px; color: var(--zhu-text3); gap: 3px;
+}
+.zhu-tabbar a svg { width: 22px; height: 22px; }
+.zhu-tabbar a.zhu-on { color: var(--zhu-red); }
+.zhu-tabbar a:hover { color: var(--zhu-red); }
+
+/* ======================== 卡片 / 面板 ======================== */
+.zhu-card, .zhu-panel {
+  background: #fff; border-radius: 10px; margin: 10px; overflow: hidden;
+  box-shadow: 0 1px 3px rgba(0,0,0,.04);
+}
+.zhu-card-hd, .zhu-panel-hd {
+  display: flex; align-items: center; padding: 13px 14px 10px;
+}
+.zhu-card-hd h3, .zhu-panel-hd h3 {
+  font-size: 15px; font-weight: 700; padding-left: 8px;
+  border-left: 3px solid var(--zhu-red); line-height: 1.1;
+}
+.zhu-card-hd .zhu-more, .zhu-panel-hd .zhu-more { margin-left: auto; font-size: 12px; color: var(--zhu-text3); }
+.zhu-card-bd, .zhu-panel-bd { padding: 0 0 6px; }
+.zhu-panel-bd.zhu-plain { padding: 0; }
+.zhu-card-note { font-size: 11px; color: var(--zhu-text3); padding: 10px 14px 12px; line-height: 1.6; }
+
+/* ======================== 行式条目（App 行情列表核心） ======================== */
+.zhu-row {
+  display: flex; align-items: center; gap: 10px;
+  padding: 11px 14px; background: #fff; border-bottom: 1px solid #f4f5f6;
+}
+.zhu-row:last-child { border-bottom: none; }
+.zhu-row:active { background: #fafafa; }
+.zhu-row-main { flex: 1; min-width: 0; }
+/* 名称/副标题设为块级，长标题才会正确省略而不与右侧价格重叠 */
+.zhu-row-name {
+  display: block; font-size: 15px; font-weight: 600;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.zhu-row-sub  { display: block; font-size: 11px; color: var(--zhu-text3); margin-top: 3px;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.zhu-row-price { font-size: 16px; font-weight: 600; width: 74px; text-align: right; font-variant-numeric: tabular-nums; }
+.zhu-row-extra { font-size: 11px; color: var(--zhu-text3); width: 74px; text-align: right; }
+
+/* 涨跌幅色块（App 标志性元素：红涨绿跌实心块） */
+.zhu-pct-box {
+  width: 66px; text-align: center; padding: 5px 0; border-radius: 4px;
+  color: #fff; font-size: 13px; font-weight: 600; font-variant-numeric: tabular-nums;
+  background: var(--zhu-up);
+}
+.zhu-pct-box.zhu-down { background: var(--zhu-down); }
+.zhu-pct-box.zhu-flat { background: var(--zhu-flat-c); }
+
+/* 行内小字说明 */
+.zhu-row-tag { font-size: 10px; color: var(--zhu-red); border: 1px solid #f5c6c4; border-radius: 2px; padding: 0 3px; margin-left: 5px; vertical-align: 1px; }
+
+/* 空状态提示 */
+.zhu-empty { text-align: center; color: var(--zhu-text3); font-size: 13px; padding: 34px 0; }
+
+/* ======================== 横向滑动筛选标签 ======================== */
+.zhu-tabs {
+  display: flex; overflow-x: auto; background: #fff; padding: 0 8px;
+  border-bottom: 1px solid var(--zhu-border); -webkit-overflow-scrolling: touch;
+}
+.zhu-tabs::-webkit-scrollbar { display: none; }
+.zhu-tabs li {
+  padding: 12px 12px 10px; font-size: 14px; color: var(--zhu-text2);
+  white-space: nowrap; position: relative; cursor: pointer;
+}
+.zhu-tabs li.zhu-on { color: var(--zhu-red); font-weight: 600; }
+.zhu-tabs li.zhu-on::after {
+  content: ''; position: absolute; left: 50%; transform: translateX(-50%);
+  bottom: 0; width: 22px; height: 2px; background: var(--zhu-red); border-radius: 1px;
+}
+
+/* ======================== 表格（个股概况等次要信息仍用表格） ======================== */
+.zhu-table { width: 100%; font-size: 13px; }
+.zhu-table th { background: #fafbfc; color: var(--zhu-text2); font-weight: 400; padding: 9px 10px; text-align: right; white-space: nowrap; }
+.zhu-table th:first-child, .zhu-table td:first-child { text-align: left; padding-left: 14px; }
+.zhu-table th:last-child, .zhu-table td:last-child { padding-right: 14px; }
+.zhu-table td { padding: 9px 10px; text-align: right; border-top: 1px solid #f4f5f6; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.zhu-table .zhu-stock-link { font-weight: 600; }
+.zhu-table .zhu-stock-link em { font-style: normal; color: var(--zhu-text3); font-size: 12px; margin-left: 6px; font-weight: 400; }
+
+/* ======================== 按钮 / 标签 ======================== */
+.zhu-btn {
+  display: inline-block; background: var(--zhu-red); color: #fff; border: none; cursor: pointer;
+  height: 42px; padding: 0 20px; font-size: 15px; border-radius: 21px; width: 100%;
+}
+.zhu-btn:hover { background: var(--zhu-red-dark); color: #fff; }
+.zhu-btn-sm { width: auto; height: 30px; padding: 0 14px; font-size: 13px; border-radius: 15px; }
+.zhu-btn-ghost { background: #fff; color: var(--zhu-red); border: 1px solid var(--zhu-red); height: 32px; padding: 0 16px; font-size: 13px; border-radius: 16px; cursor: pointer; width: auto; }
+.zhu-btn-ghost:hover { background: #fff3f2; color: var(--zhu-red); }
+.zhu-btn-mini { height: 26px; padding: 0 12px; font-size: 12px; width: auto; border-radius: 13px; }
+.zhu-btn-gray { background: #fff; color: var(--zhu-text2); border: 1px solid #d9d9d9; }
+.zhu-btn-gray:hover { background: #f5f5f5; color: var(--zhu-text2); }
+.zhu-tag { display: inline-block; font-size: 11px; padding: 1px 6px; border-radius: 2px; background: #fff1f0; color: var(--zhu-red); }
+.zhu-tag-gray { background: #f5f6f7; color: var(--zhu-text2); }
+
+/* ======================== 分节标题 ======================== */
+.zhu-sec-title { font-size: 13px; color: var(--zhu-text3); padding: 14px 14px 8px; }
+
+/* ======================== 页脚（App 内容底部说明） ======================== */
+.zhu-appfoot { padding: 18px 16px 24px; text-align: center; }
+.zhu-appfoot p { font-size: 11px; color: var(--zhu-text3); line-height: 1.8; }
+.zhu-appfoot .zhu-flink { margin-bottom: 6px; }
+.zhu-appfoot .zhu-flink a { margin: 0 8px; color: var(--zhu-text2); }
+
+/* ======================== 回到顶部 ======================== */
+.zhu-backtop {
+  position: fixed; right: calc(50% - 224px); bottom: calc(var(--zhu-tab) + 16px);
+  width: 40px; height: 40px; border-radius: 50%;
+  background: #fff; border: 1px solid var(--zhu-border); box-shadow: 0 3px 10px rgba(0,0,0,.12);
+  display: none; align-items: center; justify-content: center; cursor: pointer; z-index: 88; color: var(--zhu-text2);
+}
+.zhu-backtop:hover { color: var(--zhu-red); border-color: var(--zhu-red); }
+.zhu-backtop.zhu-show { display: flex; }
+@media (max-width: 520px) { .zhu-backtop { right: 16px; } }
+
+/* ======================== 模态框 ======================== */
+.zhu-modal { position: fixed; inset: 0; background: rgba(0,0,0,.45); display: none; align-items: center; justify-content: center; z-index: 100; padding: 20px; }
+.zhu-modal.zhu-show { display: flex; }
+.zhu-modal-box { background: #fff; width: 100%; max-width: 340px; border-radius: 12px; overflow: hidden; }
+.zhu-modal-hd { display: flex; align-items: center; height: 50px; padding: 0 18px; border-bottom: 1px solid var(--zhu-border); font-size: 16px; font-weight: 700; }
+.zhu-modal-hd .zhu-modal-close { margin-left: auto; cursor: pointer; color: var(--zhu-text3); font-size: 20px; line-height: 1; }
+.zhu-modal-hd .zhu-modal-close:hover { color: var(--zhu-red); }
+.zhu-modal-bd { padding: 18px; font-size: 14px; }
+.zhu-modal-ft { padding: 0 18px 18px; display: flex; gap: 10px; }
+.zhu-modal-ft .zhu-btn { flex: 1; }
+
+/* ======================== 轻提示 toast（App 风格黑色圆角） ======================== */
+.zhu-toast {
+  position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%) scale(.9);
+  background: rgba(0,0,0,.78); color: #fff; font-size: 14px; padding: 12px 24px; border-radius: 8px;
+  opacity: 0; pointer-events: none; transition: all .22s; z-index: 120; max-width: 80%;
+  text-align: center;
+}
+.zhu-toast.zhu-show { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+
+/* ======================== 表单（App 输入行） ======================== */
+.zhu-form-row { display: flex; align-items: center; margin-bottom: 14px; }
+.zhu-form-row label { width: 84px; text-align: left; margin-right: 10px; color: var(--zhu-text2); font-size: 13px; }
+.zhu-form-row input[type="text"], .zhu-form-row input[type="password"], .zhu-form-row select {
+  flex: 1; height: 38px; border: 1px solid #e0e0e0; border-radius: 6px; padding: 0 12px; font-size: 14px; background: #fff;
+}
+.zhu-form-row input:focus { border-color: var(--zhu-red); }
+.zhu-form-err { color: var(--zhu-red); font-size: 12px; margin: -8px 0 12px 94px; min-height: 16px; }
+
+/* App 输入行（图标 + 下划线输入框，登录页用） */
+.zhu-input-line { display: flex; align-items: center; gap: 10px; padding: 12px 4px; border-bottom: 1px solid var(--zhu-border); }
+.zhu-input-line input { flex: 1; border: none; font-size: 15px; background: transparent; height: 30px; }
+.zhu-input-line .zhu-il-btn { font-size: 12px; color: var(--zhu-red); white-space: nowrap; }
+.zhu-input-line .zhu-il-btn.zhu-dis { color: var(--zhu-text3); }
+
+/* 兼容旧结构：电脑端的顶部工具条/横向导航在 App 版中隐藏 */
+.zhu-topbar, .zhu-nav, .zhu-header, .zhu-crumb { display: none; }
+
+/* ======================== 滚动监听：顶栏阴影 ======================== */
+/* 触发：window scroll 超过 20px 时由 zhu_index.js 添加 zhu-bar-scrolled */
+.zhu-appbar {
+  transition: box-shadow .25s ease, background-color .25s ease;
+}
+.zhu-appbar.zhu-bar-scrolled {
+  box-shadow: 0 2px 10px rgba(0, 0, 0, .12);
+}
+
+/* ======================== 表单错误提示 ======================== */
+.zhu-form-err {
+  font-size: 12px; color: var(--zhu-red);
+  min-height: 16px; line-height: 16px; padding: 0 2px 4px;
+}

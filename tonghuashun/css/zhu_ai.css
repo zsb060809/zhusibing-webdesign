@@ -1,0 +1,503 @@
+@charset "utf-8";
+/* ==========================================================================
+   姓名：朱思冰 | 学号：24001010915 | 时间：2026-11-26
+   zhu_ai.css —— AI 助手页面样式（三级项目延申功能）
+   作用：为 ai-chat.html / ai-kb.html / ai-screen.html 三个页面提供样式
+   选择器：全部以 zhu_ 开头（姓名拼音），基础样式复用 zhu_global.css
+   ========================================================================== */
+
+/* ======================== 1. AI 入口横条（首页用） ======================== */
+.zhu-ai-entry {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 10px;
+  padding: 12px 14px;
+  background: linear-gradient(135deg, #2d2d3a 0%, #4a3f6b 55%, #6b4a8f 100%);
+  border-radius: 12px;
+  color: #fff;
+  box-shadow: 0 3px 10px rgba(74, 63, 107, .25);
+  text-decoration: none;
+}
+.zhu-ai-entry:hover { color: #fff; }
+.zhu-ai-entry-icon {
+  width: 34px; height: 34px; flex: none;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, .18);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 18px;
+}
+.zhu-ai-entry-txt { flex: 1; min-width: 0; }
+.zhu-ai-entry-txt strong { display: block; font-size: 14px; font-weight: 600; letter-spacing: .5px; }
+.zhu-ai-entry-txt span { display: block; font-size: 11px; color: rgba(255, 255, 255, .72); margin-top: 2px; }
+.zhu-ai-entry-arrow { font-size: 18px; color: rgba(255, 255, 255, .6); }
+
+/* ======================== 2. 顶部平台切换条 ======================== */
+.zhu-ai-bar {
+  display: flex; align-items: center; gap: 8px;
+  padding: 8px 12px;
+  background: #fff;
+  border-bottom: 1px solid var(--zhu-border);
+  position: sticky; top: var(--zhu-bar); z-index: 70;
+}
+.zhu-ai-bar label { font-size: 12px; color: var(--zhu-text2); flex: none; }
+.zhu-ai-select {
+  flex: 1;
+  height: 30px;
+  border: 1px solid var(--zhu-border);
+  border-radius: 6px;
+  background: #fafafa url("data:image/svg+xml;charset=utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%23999'/%3E%3C/svg%3E") no-repeat right 10px center;
+  background-size: 9px 5px;
+  padding: 0 26px 0 10px;
+  font-size: 13px; color: var(--zhu-text);
+  cursor: pointer;
+}
+.zhu-ai-dot {
+  width: 7px; height: 7px; border-radius: 50%;
+  background: #c9c9c9; flex: none;
+}
+.zhu-ai-dot.zhu-ok { background: #0da35e; box-shadow: 0 0 0 3px rgba(13, 163, 94, .14); }
+.zhu-ai-dot.zhu-bad { background: #e0332e; box-shadow: 0 0 0 3px rgba(224, 51, 46, .14); }
+
+/* 知识库开关
+   全局 reset 里有 input { -webkit-appearance: none }，原生复选框会整个消失，
+   所以这里自己画一个：未选中是灰描边空框，选中是红底白勾 */
+.zhu-ai-kb {
+  display: flex; align-items: center; gap: 5px;
+  flex: none; cursor: pointer;
+  font-size: 12px; color: var(--zhu-text2);
+  user-select: none;
+}
+.zhu-ai-kb input { display: none; }
+.zhu-ai-kb-box {
+  width: 15px; height: 15px;
+  border: 1.5px solid #c9c9d2;
+  border-radius: 4px;
+  background: #fff;
+  position: relative;
+  transition: background .15s, border-color .15s;
+}
+.zhu-ai-kb input:checked + .zhu-ai-kb-box {
+  background: var(--zhu-red);
+  border-color: var(--zhu-red);
+}
+.zhu-ai-kb input:checked + .zhu-ai-kb-box::after {
+  content: '';
+  position: absolute;
+  left: 4px; top: 1px;
+  width: 4px; height: 8px;
+  border: solid #fff;
+  border-width: 0 2px 2px 0;
+  transform: rotate(42deg);
+}
+
+/* ======================== 3. 会话侧栏切换按钮 ======================== */
+.zhu-ai-sess-btn {
+  border: none; background: transparent;
+  font-size: 13px; color: var(--zhu-text2);
+  padding: 4px 6px; cursor: pointer;
+}
+.zhu-ai-sess-btn:hover { color: var(--zhu-red); }
+
+/* ======================== 4. 聊天消息区 ======================== */
+.zhu-chat {
+  padding: 12px 12px 8px;
+  display: flex; flex-direction: column; gap: 12px;
+  /* 撑满标题栏以下、输入栏以上的剩余空间，避免对话很少时页面大面积留白 */
+  min-height: calc(100vh - var(--zhu-bar) - 46px - 56px);
+  padding-bottom: 70px;
+}
+.zhu-msg { display: flex; gap: 8px; align-items: flex-start; }
+
+/* 头像：AI 深紫渐变，用户品牌红 */
+.zhu-msg-av {
+  width: 30px; height: 30px; flex: none;
+  border-radius: 9px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 13px; font-weight: 700; color: #fff;
+  background: linear-gradient(135deg, #4a3f6b, #6b4a8f);
+}
+.zhu-msg.zhu-me { flex-direction: row-reverse; }
+.zhu-msg.zhu-me .zhu-msg-av { background: var(--zhu-red); }
+
+.zhu-msg-body { max-width: 78%; min-width: 0; }
+.zhu-msg.zhu-me .zhu-msg-body { text-align: right; }
+
+.zhu-bubble {
+  display: inline-block;
+  padding: 9px 12px;
+  border-radius: 12px;
+  background: #fff;
+  font-size: 13.5px;
+  line-height: 1.7;
+  color: var(--zhu-text);
+  text-align: left;
+  white-space: pre-wrap;
+  word-break: break-word;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, .05);
+  border-top-left-radius: 3px;
+}
+.zhu-msg.zhu-me .zhu-bubble {
+  background: var(--zhu-red);
+  color: #fff;
+  border-top-left-radius: 12px;
+  border-top-right-radius: 3px;
+}
+
+/* AI 回答里的引用/强调 */
+.zhu-bubble strong { font-weight: 600; }
+.zhu-bubble code {
+  background: rgba(0, 0, 0, .06);
+  border-radius: 3px;
+  padding: 1px 4px;
+  font-size: 12px;
+}
+
+/* 消息下方的元信息（模型、耗时、知识库命中） */
+.zhu-msg-meta {
+  margin-top: 4px;
+  font-size: 10.5px;
+  color: var(--zhu-text3);
+  line-height: 1.5;
+}
+.zhu-msg-meta em {
+  font-style: normal;
+  background: #eef6f1;
+  color: #0d7a4c;
+  border-radius: 3px;
+  padding: 1px 5px;
+  margin-right: 4px;
+}
+
+/* 正在输入的三点动画 */
+.zhu-typing { display: inline-flex; gap: 4px; padding: 4px 2px; }
+.zhu-typing i {
+  width: 6px; height: 6px; border-radius: 50%;
+  background: #bbb; animation: zhuBlink 1.2s infinite;
+}
+.zhu-typing i:nth-child(2) { animation-delay: .2s; }
+.zhu-typing i:nth-child(3) { animation-delay: .4s; }
+@keyframes zhuBlink {
+  0%, 60%, 100% { opacity: .28; transform: translateY(0); }
+  30% { opacity: 1; transform: translateY(-3px); }
+}
+
+/* ======================== 5. 推荐问题（空对话时） ======================== */
+.zhu-ai-hello { text-align: center; padding: 24px 8px 12px; }
+.zhu-ai-hello-ico {
+  width: 52px; height: 52px; margin: 0 auto 10px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, #2d2d3a, #6b4a8f);
+  color: #fff; font-size: 24px;
+  display: flex; align-items: center; justify-content: center;
+}
+.zhu-ai-hello h3 { font-size: 15px; font-weight: 600; margin-bottom: 4px; }
+.zhu-ai-hello p { font-size: 12px; color: var(--zhu-text3); line-height: 1.6; }
+.zhu-ai-chips { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 14px; }
+.zhu-ai-chip {
+  border: 1px solid var(--zhu-border);
+  background: #fff;
+  border-radius: 14px;
+  padding: 6px 12px;
+  font-size: 12px;
+  color: var(--zhu-text2);
+  cursor: pointer;
+  max-width: 100%;
+}
+.zhu-ai-chip:hover { border-color: var(--zhu-red); color: var(--zhu-red); }
+
+/* ======================== 6. 底部输入框 ======================== */
+.zhu-ai-inputbar {
+  position: fixed; bottom: 0; left: 50%; transform: translateX(-50%);
+  width: 100%; max-width: 480px;
+  background: #fff;
+  border-top: 1px solid var(--zhu-border);
+  padding: 8px 10px calc(8px + env(safe-area-inset-bottom));
+  display: flex; gap: 8px; align-items: flex-end;
+  z-index: 85;
+}
+.zhu-ai-input {
+  flex: 1;
+  min-height: 36px; max-height: 96px;
+  border: 1px solid var(--zhu-border);
+  border-radius: 18px;
+  background: #f7f7f8;
+  padding: 8px 12px;
+  font-size: 13.5px;
+  line-height: 1.5;
+  resize: none;
+  overflow-y: auto;
+  color: var(--zhu-text);
+}
+.zhu-ai-input:focus { border-color: #cfcfd6; background: #fff; }
+.zhu-ai-send {
+  flex: none;
+  min-width: 56px; height: 36px;
+  border: none; border-radius: 18px;
+  background: var(--zhu-red);
+  color: #fff; font-size: 13px;
+  cursor: pointer;
+}
+.zhu-ai-send:disabled { background: #d9d9d9; cursor: not-allowed; }
+.zhu-ai-send:hover:not(:disabled) { background: var(--zhu-red-dark); }
+
+/* ======================== 7. 会话抽屉 ======================== */
+.zhu-ai-drawer-mask {
+  position: fixed; inset: 0;
+  background: rgba(0, 0, 0, .38);
+  z-index: 95;
+  display: none;
+}
+.zhu-ai-drawer-mask.zhu-show { display: block; }
+.zhu-ai-drawer {
+  position: fixed; top: 0; bottom: 0;
+  left: 0; width: 260px;
+  max-width: 78vw;
+  background: #fff;
+  z-index: 96;
+  transform: translateX(-102%);
+  transition: transform .22s ease;
+  display: flex; flex-direction: column;
+}
+.zhu-ai-drawer.zhu-show { transform: translateX(0); }
+.zhu-ai-drawer-hd {
+  height: 46px; flex: none;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 12px 0 14px;
+  border-bottom: 1px solid var(--zhu-border);
+  font-size: 14px; font-weight: 600;
+}
+.zhu-ai-newbtn {
+  border: 1px solid var(--zhu-red);
+  background: #fff; color: var(--zhu-red);
+  border-radius: 13px; font-size: 12px;
+  padding: 4px 10px; cursor: pointer;
+}
+.zhu-ai-sesslist { flex: 1; overflow-y: auto; padding: 6px 0; }
+.zhu-ai-sessitem {
+  display: flex; align-items: center; gap: 8px;
+  padding: 10px 14px;
+  font-size: 13px;
+  color: var(--zhu-text2);
+  cursor: pointer;
+  border-left: 3px solid transparent;
+}
+.zhu-ai-sessitem:hover { background: #fafafa; }
+.zhu-ai-sessitem.zhu-on {
+  background: #fff5f4;
+  border-left-color: var(--zhu-red);
+  color: var(--zhu-text);
+  font-weight: 500;
+}
+.zhu-ai-sessitem span {
+  flex: 1; min-width: 0;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.zhu-ai-sessdel {
+  border: none; background: transparent;
+  color: var(--zhu-text3); font-size: 15px;
+  cursor: pointer; padding: 0 2px; line-height: 1;
+}
+.zhu-ai-sessdel:hover { color: var(--zhu-red); }
+
+/* ======================== 8. 知识库页面 ======================== */
+
+/* 卡片标题右侧的说明文字需要自动靠右，与 h3 拉开距离 */
+.zhu-card-hd > .zhu-ab-txt { margin-left: auto; padding-left: 10px; flex: none; }
+
+.zhu-kb-drop {
+  margin: 12px;
+  padding: 22px 14px;
+  border: 1.5px dashed #cfcfd6;
+  border-radius: 12px;
+  background: #fff;
+  text-align: center;
+  cursor: pointer;
+  transition: border-color .15s, background .15s;
+}
+.zhu-kb-drop:hover, .zhu-kb-drop.zhu-over { border-color: var(--zhu-red); background: #fffafa; }
+.zhu-kb-drop-ico { font-size: 26px; color: #bbb; margin-bottom: 6px; }
+.zhu-kb-drop p { font-size: 13px; color: var(--zhu-text2); }
+.zhu-kb-drop p.zhu-sub { font-size: 11px; color: var(--zhu-text3); margin-top: 4px; }
+
+.zhu-kb-file {
+  display: flex; gap: 10px; align-items: center;
+  padding: 11px 14px;
+  border-bottom: 1px solid #f4f4f4;
+}
+.zhu-kb-file:last-child { border-bottom: none; }
+.zhu-kb-file-ico {
+  width: 32px; height: 32px; flex: none;
+  border-radius: 8px;
+  background: #eef2ff;
+  color: #4a5fd6;
+  font-size: 10px; font-weight: 700;
+  display: flex; align-items: center; justify-content: center;
+  text-transform: uppercase;
+}
+.zhu-kb-file-txt { flex: 1; min-width: 0; }
+.zhu-kb-file-txt strong {
+  display: block; font-size: 13px; font-weight: 500;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.zhu-kb-file-txt span { font-size: 11px; color: var(--zhu-text3); }
+.zhu-kb-del {
+  border: none; background: transparent;
+  color: var(--zhu-text3); font-size: 15px;
+  cursor: pointer; padding: 4px;
+}
+.zhu-kb-del:hover { color: var(--zhu-red); }
+
+/* 上传中的进度提示 */
+.zhu-kb-loading {
+  margin: 0 12px 12px;
+  padding: 10px 14px;
+  background: #fff8e6;
+  border-radius: 8px;
+  font-size: 12px;
+  color: #8a6d1f;
+  display: none;
+}
+.zhu-kb-loading.zhu-show { display: block; }
+
+/* ======================== 9. 结构化选股页面 ======================== */
+.zhu-sc-input {
+  margin: 12px;
+  background: #fff;
+  border-radius: 10px;
+  padding: 12px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, .04);
+}
+.zhu-sc-input textarea {
+  width: 100%;
+  min-height: 68px;
+  border: 1px solid var(--zhu-border);
+  border-radius: 8px;
+  padding: 9px 11px;
+  font-size: 13.5px;
+  line-height: 1.6;
+  resize: vertical;
+  color: var(--zhu-text);
+}
+.zhu-sc-input textarea:focus { border-color: #cfcfd6; }
+.zhu-sc-actions { display: flex; gap: 8px; margin-top: 10px; align-items: center; }
+.zhu-sc-actions .zhu-ai-send { min-width: 76px; }
+.zhu-sc-hint { font-size: 11px; color: var(--zhu-text3); flex: 1; }
+
+/* 解析出的筛选条件标签 */
+.zhu-sc-plan {
+  margin: 0 12px 12px;
+  background: #fff;
+  border-radius: 10px;
+  padding: 12px 14px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, .04);
+  display: none;
+}
+.zhu-sc-plan.zhu-show { display: block; }
+.zhu-sc-plan h4 {
+  font-size: 12px; font-weight: 600; color: var(--zhu-text2);
+  margin-bottom: 8px;
+  display: flex; align-items: center; gap: 6px;
+}
+.zhu-sc-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.zhu-sc-tag {
+  font-size: 11.5px;
+  padding: 3px 9px;
+  border-radius: 11px;
+  background: #f0f1f5;
+  color: #4a4a58;
+}
+.zhu-sc-tag.zhu-warn { background: #fff1f0; color: #c22; }
+.zhu-sc-fallback {
+  margin-top: 8px;
+  font-size: 11.5px;
+  color: #c22;
+  line-height: 1.6;
+}
+
+/* 结果表 */
+.zhu-sc-table { background: #fff; margin: 0 12px 12px; border-radius: 10px; overflow: hidden; box-shadow: 0 1px 3px rgba(0, 0, 0, .04); }
+.zhu-sc-row {
+  display: flex; align-items: center; gap: 6px;
+  padding: 10px 12px;
+  border-bottom: 1px solid #f5f5f5;
+  font-size: 13px;
+}
+.zhu-sc-row:last-child { border-bottom: none; }
+.zhu-sc-row.zhu-hd {
+  background: #fafafa;
+  font-size: 11px; color: var(--zhu-text3);
+  padding: 7px 12px;
+}
+.zhu-sc-name { flex: 1; min-width: 0; }
+.zhu-sc-name strong { display: block; font-size: 13px; font-weight: 500; }
+.zhu-sc-name span { font-size: 10.5px; color: var(--zhu-text3); }
+.zhu-sc-price { width: 62px; text-align: right; font-size: 13px; font-weight: 600; }
+.zhu-sc-pct {
+  width: 62px; text-align: center;
+  font-size: 12px; font-weight: 600;
+  color: #fff; border-radius: 4px; padding: 3px 0;
+  background: var(--zhu-up);
+}
+.zhu-sc-pct.zhu-downbg { background: var(--zhu-down); }
+.zhu-sc-pct.zhu-flatbg { background: #b8b8b8; }
+.zhu-sc-pe { width: 46px; text-align: right; font-size: 11.5px; color: var(--zhu-text2); }
+
+.zhu-sc-empty {
+  margin: 0 12px 12px;
+  background: #fff; border-radius: 10px;
+  padding: 32px 14px;
+  text-align: center;
+  font-size: 12.5px; color: var(--zhu-text3);
+  line-height: 1.8;
+}
+
+/* 结构说明折叠面板 */
+.zhu-sc-schema { margin: 0 12px 12px; }
+.zhu-sc-schema summary {
+  cursor: pointer;
+  font-size: 12px;
+  color: var(--zhu-text2);
+  padding: 8px 0;
+}
+.zhu-sc-schema pre {
+  background: #2f2f36;
+  color: #d8d8e0;
+  border-radius: 8px;
+  padding: 12px;
+  font-size: 11px;
+  line-height: 1.7;
+  overflow-x: auto;
+  font-family: Consolas, Monaco, monospace;
+}
+
+/* ======================== 10. AI 首页三入口宫格 ======================== */
+.zhu-ai-nav {
+  display: grid;
+  /* 两个一行：四个能力正好排成 2×2，比三列再挤一个好看 */
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+  margin: 0 12px 12px;
+}
+.zhu-ai-nav a {
+  background: #fff;
+  border-radius: 10px;
+  padding: 14px 6px 12px;
+  text-align: center;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, .04);
+  color: var(--zhu-text);
+}
+.zhu-ai-nav a:hover { color: var(--zhu-red); }
+.zhu-ai-nav-ico {
+  width: 38px; height: 38px; margin: 0 auto 7px;
+  border-radius: 12px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 18px; color: #fff;
+}
+.zhu-ai-nav a:nth-child(1) .zhu-ai-nav-ico { background: linear-gradient(135deg, #4a3f6b, #7a5aa8); }
+.zhu-ai-nav a:nth-child(2) .zhu-ai-nav-ico { background: linear-gradient(135deg, #2f6fa8, #4a9fd8); }
+.zhu-ai-nav a:nth-child(3) .zhu-ai-nav-ico { background: linear-gradient(135deg, #a85a2f, #d8904a); }
+/* 第 4 格：云端存档，用青绿区分"数据存在别处"这件事 */
+.zhu-ai-nav a:nth-child(4) .zhu-ai-nav-ico { background: linear-gradient(135deg, #1f7a6b, #37b39c); }
+.zhu-ai-nav strong { display: block; font-size: 12.5px; font-weight: 500; }
+.zhu-ai-nav span { display: block; font-size: 10.5px; color: var(--zhu-text3); margin-top: 3px; }

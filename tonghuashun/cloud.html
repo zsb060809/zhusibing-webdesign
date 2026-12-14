@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <!-- 学号：24001010915  姓名：朱思冰  页面：云端会话存档（Supabase REST 取数） -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>云端会话存档 - 同花顺</title>
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/zhu_iconfont.css">
+  <link rel="stylesheet" href="css/zhu_global.css">
+  <link rel="stylesheet" href="css/zhu_cloud.css">
+  <script src="js/zhu_mock.js"></script>
+</head>
+<body>
+
+<div class="zhu-app">
+
+  <!-- ===== 顶部标题栏 ===== -->
+  <header class="zhu-appbar">
+    <div class="zhu-ab-side">
+      <a class="zhu-ab-back" href="index.html">
+        <svg width="20" height="20" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </a>
+    </div>
+    <h1 class="zhu-ab-title">云端会话存档</h1>
+    <div class="zhu-ab-side zhu-right">
+      <button class="zhu-cl-refresh" id="zhuClRefresh" type="button">刷新</button>
+    </div>
+  </header>
+
+  <!-- ===== 云端连接状态 ===== -->
+  <section class="zhu-cl-status" id="zhuClStatus">
+    <span class="zhu-cl-dot" id="zhuClDot"></span>
+    <div class="zhu-cl-status-txt">
+      <strong id="zhuClTitle">正在连接 Supabase…</strong>
+      <span id="zhuClSub">数据来自云端数据库，不经过本地后端</span>
+    </div>
+  </section>
+
+  <!-- ===== 统计 ===== -->
+  <div class="zhu-cl-stat" id="zhuClStat" hidden>
+    <div><strong id="zhuClNumSess">0</strong><span>会话</span></div>
+    <div><strong id="zhuClNumMsg">0</strong><span>消息</span></div>
+    <div><strong id="zhuClNumDoc">0</strong><span>知识文件</span></div>
+  </div>
+
+  <!-- ===== 筛选 ===== -->
+  <div class="zhu-cl-tabs" id="zhuClTabs" hidden>
+    <button class="zhu-cl-tab zhu-on" type="button" data-filter="all">全部</button>
+    <button class="zhu-cl-tab" type="button" data-filter="硅基流动">硅基流动</button>
+    <button class="zhu-cl-tab" type="button" data-filter="七牛">七牛</button>
+  </div>
+
+  <!-- ===== 卡片列表 ===== -->
+  <div class="zhu-cl-list" id="zhuClList">
+    <div class="zhu-cl-loading">读取中…</div>
+  </div>
+
+  <footer class="zhu-appfoot">
+    <p>数据：Supabase REST · 表 zhu_cloud_session / zhu_cloud_message / zhu_cloud_doc</p>
+    <p>制作：24001010915 朱思冰 · 大连东软信息学院</p>
+  </footer>
+
+</div>
+
+<script src="js/zhu_api.js"></script>
+<script src="js/zhu_common.js"></script>
+<script src="js/zhu_cloud.js"></script>
+</body>
+</html>

@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<!-- 姓名：朱思冰 | 学号：24001010915 | 时间：2026-11-26 -->
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>后台管理 - 同花顺 - 24001010915朱思冰</title>
+<link rel="icon" type="image/svg+xml" href="img/favicon.svg">
+<link rel="stylesheet" href="css/zhu_global.css">
+<link rel="stylesheet" href="css/zhu_iconfont.css">
+<link rel="stylesheet" href="css/zhu_user.css">
+<link rel="stylesheet" href="css/zhu_admin.css">
+  <script src="js/zhu_mock.js"></script>
+</head>
+<body data-zhu-page="后台管理">
+
+<div class="zhu-app">
+
+  <header class="zhu-appbar">
+    <div class="zhu-ab-side">
+      <a class="zhu-ab-back" href="index.html" aria-label="返回">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 5l-7 7 7 7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+    </div>
+    <h1 class="zhu-ab-title">后台管理</h1>
+    <div class="zhu-ab-side zhu-right"><span class="zhu-ab-txt" id="zhuAdminWho"></span></div>
+  </header>
+
+  <!-- 顶部滑动 tab：仪表盘 + 三个实体 -->
+  <ul class="zhu-tabs" id="zhuAdminMenu">
+    <li class="zhu-on" data-pane="zhuPaneDash">仪表盘</li>
+    <li data-pane="zhuPaneNews">资讯管理</li>
+    <li data-pane="zhuPaneStocks">股票管理</li>
+    <li data-pane="zhuPaneUsers">用户管理</li>
+  </ul>
+
+  <div class="zhu-admin-main">
+
+    <!-- ============ 仪表盘 ============ -->
+    <section class="zhu-admin-pane zhu-on" id="zhuPaneDash">
+      <div class="zhu-stat-cards" id="zhuStatCards"></div>
+      <div class="zhu-chart-card">
+        <h3>近 7 天资讯发布量</h3>
+        <div class="zhu-chart" id="zhuChartLine"></div>
+      </div>
+      <div class="zhu-chart-card">
+        <h3>各行业股票数量</h3>
+        <div class="zhu-chart" id="zhuChartBar"></div>
+      </div>
+      <div class="zhu-chart-row">
+        <div class="zhu-chart-card">
+          <h3>资讯栏目占比</h3>
+          <div class="zhu-chart zhu-chart-sq" id="zhuChartPie"></div>
+        </div>
+        <div class="zhu-chart-card">
+          <h3>自选股行业分布</h3>
+          <div class="zhu-chart zhu-chart-sq" id="zhuChartRose"></div>
+        </div>
+      </div>
+      <p class="zhu-chart-note" id="zhuChartNote">图表数据来自 GET /api/admin/stat/overview</p>
+    </section>
+
+    <!-- ============ 资讯管理 ============ -->
+    <section class="zhu-admin-pane" id="zhuPaneNews">
+      <div class="zhu-adm-toolbar">
+        <input type="text" id="zhuNewsSearch" placeholder="按标题 / 来源 / 摘要搜索">
+        <button class="zhu-btn zhu-btn-sm" id="zhuNewsAdd" type="button">+ 新增</button>
+      </div>
+      <p class="zhu-toolbar-info" id="zhuNewsInfo"></p>
+      <div class="zhu-adm-table" id="zhuAdminNewsBody"></div>
+      <div class="zhu-pager" id="zhuNewsPager"></div>
+    </section>
+
+    <!-- ============ 股票管理 ============ -->
+    <section class="zhu-admin-pane" id="zhuPaneStocks">
+      <div class="zhu-adm-toolbar">
+        <input type="text" id="zhuStockSearch" placeholder="按代码 / 名称 / 行业搜索">
+        <button class="zhu-btn zhu-btn-sm" id="zhuStockAdd" type="button">+ 新增</button>
+      </div>
+      <p class="zhu-toolbar-info" id="zhuStockInfo"></p>
+      <div class="zhu-adm-table" id="zhuAdminStockBody"></div>
+      <div class="zhu-pager" id="zhuStockPager"></div>
+    </section>
+
+    <!-- ============ 用户管理 ============ -->
+    <section class="zhu-admin-pane" id="zhuPaneUsers">
+      <div class="zhu-adm-toolbar">
+        <input type="text" id="zhuUserSearch" placeholder="按账号 / 昵称 / 手机号搜索">
+        <button class="zhu-btn zhu-btn-sm" id="zhuUserAdd" type="button">+ 新增</button>
+      </div>
+      <p class="zhu-toolbar-info" id="zhuUserInfo"></p>
+      <div class="zhu-adm-table" id="zhuAdminUserBody"></div>
+      <div class="zhu-pager" id="zhuUserPager"></div>
+    </section>
+
+  </div>
+
+  <footer class="zhu-appfoot">
+    <p>后台数据全部来自 MySQL，增删改查经 /api/admin 接口完成</p>
+    <p>制作：24001010915 朱思冰 · 大连东软信息学院</p>
+  </footer>
+</div>
+
+<!-- 通用编辑弹窗：三个实体共用，字段由 JS 动态生成 -->
+<div class="zhu-modal" id="zhuAdmModal">
+  <div class="zhu-modal-box">
+    <div class="zhu-modal-hd"><span id="zhuAdmModalTitle">编辑</span><span class="zhu-modal-close" id="zhuAdmClose">×</span></div>
+    <div class="zhu-modal-bd" id="zhuAdmModalBody"></div>
+    <div class="zhu-modal-ft">
+      <button class="zhu-btn zhu-btn-gray" id="zhuAdmCancel" type="button">取消</button>
+      <button class="zhu-btn" id="zhuAdmSave" type="button">保存</button>
+    </div>
+  </div>
+</div>
+
+<!-- 删除确认 -->
+<div class="zhu-modal" id="zhuAdmDelModal">
+  <div class="zhu-modal-box">
+    <div class="zhu-modal-hd">删除确认<span class="zhu-modal-close" id="zhuAdmDelClose">×</span></div>
+    <div class="zhu-modal-bd" id="zhuAdmDelText">确定删除吗？</div>
+    <div class="zhu-modal-ft">
+      <button class="zhu-btn zhu-btn-gray" id="zhuAdmDelCancel" type="button">取消</button>
+      <button class="zhu-btn" id="zhuAdmDelOk" type="button">确定删除</button>
+    </div>
+  </div>
+</div>
+
+<button class="zhu-backtop" id="zhuBackTop" aria-label="回到顶部">
+  <svg width="18" height="18" viewBox="0 0 24 24"><path d="M12 4l7 8h-4.5v8h-5v-8H5z" fill="currentColor"/></svg>
+</button>
+
+<script src="lib/echarts.min.js"></script>
+<script src="js/zhu_api.js"></script>
+<script src="js/zhu_common.js"></script>
+<script src="js/zhu_admin.js"></script>
+</body>
+</html>

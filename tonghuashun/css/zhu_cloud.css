@@ -1,0 +1,242 @@
+@charset "utf-8";
+/* ==========================================================================
+   姓名：朱思冰 | 学号：24001010915 | 时间：2026-11-26
+   zhu_cloud.css —— 云端会话存档页面样式
+   作用：cloud.html 专用，展示 Supabase 三张表的数据
+   选择器：全部以 zhu-cl- 开头（zhu = 姓名拼音，cl = cloud）
+   依赖：zhu_global.css 里的 CSS 变量与 .zhu-appbar / .zhu-appfoot
+   ========================================================================== */
+
+/* ======================== 1. 连接状态条 ======================== */
+.zhu-cl-status {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin: 10px;
+  padding: 12px 14px;
+  background: #fff;
+  border-radius: 10px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, .04);
+}
+.zhu-cl-status.zhu-bad { background: #fff6f5; }
+
+.zhu-cl-dot {
+  width: 8px; height: 8px; flex: none;
+  margin-top: 5px;
+  border-radius: 50%;
+  background: #c9c9c9;
+}
+.zhu-cl-dot.zhu-ok {
+  background: #0da35e;
+  box-shadow: 0 0 0 3px rgba(13, 163, 94, .14);
+}
+.zhu-cl-dot.zhu-bad {
+  background: #e0332e;
+  box-shadow: 0 0 0 3px rgba(224, 51, 46, .14);
+}
+
+.zhu-cl-status-txt { flex: 1; min-width: 0; }
+.zhu-cl-status-txt strong {
+  display: block;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--zhu-text);
+  line-height: 1.5;
+}
+.zhu-cl-status-txt span {
+  display: block;
+  margin-top: 2px;
+  font-size: 11px;
+  line-height: 1.6;
+  color: var(--zhu-text3);
+  word-break: break-all;
+}
+
+/* ======================== 2. 统计三栏 ======================== */
+.zhu-cl-stat {
+  display: flex;
+  margin: 0 10px 10px;
+  padding: 12px 0;
+  background: #fff;
+  border-radius: 10px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, .04);
+}
+.zhu-cl-stat > div {
+  flex: 1;
+  text-align: center;
+  position: relative;
+}
+/* 中间两条细分割线，用伪元素画，避免多套一个标签 */
+.zhu-cl-stat > div + div::before {
+  content: "";
+  position: absolute;
+  left: 0; top: 6px; bottom: 6px;
+  width: 1px;
+  background: var(--zhu-border);
+}
+.zhu-cl-stat strong {
+  display: block;
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--zhu-text);
+  font-variant-numeric: tabular-nums;
+}
+.zhu-cl-stat span {
+  display: block;
+  margin-top: 3px;
+  font-size: 11px;
+  color: var(--zhu-text3);
+}
+
+/* ======================== 3. 平台筛选标签 ======================== */
+.zhu-cl-tabs {
+  display: flex;
+  gap: 8px;
+  padding: 0 10px 10px;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+.zhu-cl-tabs::-webkit-scrollbar { display: none; }
+
+.zhu-cl-tab {
+  flex: none;
+  height: 28px;
+  padding: 0 14px;
+  border: 1px solid var(--zhu-border);
+  border-radius: 14px;
+  background: #fff;
+  font-size: 12px;
+  color: var(--zhu-text2);
+  cursor: pointer;
+  font-family: inherit;
+}
+/* 选中态：红底白字，跟全站的品牌色一致 */
+.zhu-cl-tab.zhu-on {
+  background: var(--zhu-red);
+  border-color: var(--zhu-red);
+  color: #fff;
+}
+
+/* ======================== 4. 会话卡片 ======================== */
+.zhu-cl-list { padding: 0 10px; }
+
+.zhu-cl-card {
+  margin-bottom: 10px;
+  padding: 13px 14px;
+  background: #fff;
+  border-radius: 10px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, .04);
+}
+
+.zhu-cl-card-hd {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+.zhu-cl-card-title {
+  flex: 1;
+  min-width: 0;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.5;
+  color: var(--zhu-text);
+}
+.zhu-cl-badge {
+  flex: none;
+  height: 19px;
+  padding: 0 7px;
+  border-radius: 4px;
+  font-size: 10px;
+  line-height: 19px;
+  background: #f2f3f5;
+  color: var(--zhu-text2);
+}
+/* 硅基流动用冷色、七牛用暖色，一眼能区分 */
+.zhu-cl-badge.zhu-b-sf { background: #eef3ff; color: #3b6bd6; }
+.zhu-cl-badge.zhu-b-qn { background: #fff2e8; color: #c26a14; }
+
+.zhu-cl-meta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 6px;
+  font-size: 11px;
+  color: var(--zhu-text3);
+}
+.zhu-cl-meta span { display: inline-flex; align-items: center; gap: 3px; }
+
+/* 消息预览：最多显示两条，多的折叠 */
+.zhu-cl-msgs {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid var(--zhu-border);
+}
+.zhu-cl-msg {
+  display: flex;
+  gap: 7px;
+  margin-bottom: 7px;
+  font-size: 12px;
+  line-height: 1.7;
+}
+.zhu-cl-msg:last-child { margin-bottom: 0; }
+.zhu-cl-msg-role {
+  flex: none;
+  width: 34px;
+  font-size: 10px;
+  line-height: 20px;
+  text-align: center;
+  border-radius: 3px;
+  background: #f2f3f5;
+  color: var(--zhu-text2);
+}
+/* assistant 用品牌红，跟聊天页的说话人配色对齐 */
+.zhu-cl-msg.zhu-a .zhu-cl-msg-role { background: #fdeceb; color: var(--zhu-red); }
+.zhu-cl-msg-txt {
+  flex: 1;
+  min-width: 0;
+  color: var(--zhu-text2);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.zhu-cl-more {
+  margin-top: 8px;
+  font-size: 11px;
+  color: var(--zhu-text3);
+  text-align: right;
+}
+
+/* ======================== 5. 加载与空状态 ======================== */
+.zhu-cl-loading,
+.zhu-cl-empty {
+  padding: 40px 20px;
+  text-align: center;
+  font-size: 12px;
+  color: var(--zhu-text3);
+  line-height: 1.8;
+}
+.zhu-cl-empty strong {
+  display: block;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--zhu-text2);
+  margin-bottom: 4px;
+}
+
+/* ======================== 6. 右上角刷新按钮 ======================== */
+.zhu-cl-refresh {
+  height: 26px;
+  padding: 0 10px;
+  border: 1px solid var(--zhu-border);
+  border-radius: 13px;
+  background: #fff;
+  font-size: 12px;
+  color: var(--zhu-text2);
+  cursor: pointer;
+  font-family: inherit;
+}
+.zhu-cl-refresh:active { background: #f4f5f7; }
+.zhu-cl-refresh[disabled] { opacity: .5; cursor: default; }

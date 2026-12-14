@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <!-- 学号：24001010915  姓名：朱思冰  页面：AI 投研助手（多轮对话） -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>AI 投研助手 - 同花顺</title>
+  <link rel="stylesheet" href="css/zhu_iconfont.css">
+  <link rel="icon" type="image/svg+xml" href="img/favicon.svg">
+<link rel="stylesheet" href="css/zhu_global.css">
+  <link rel="stylesheet" href="css/zhu_ai.css">
+  <script src="js/zhu_mock.js"></script>
+</head>
+<body>
+
+<div class="zhu-app">
+
+  <!-- ===== 顶部标题栏 ===== -->
+  <header class="zhu-appbar">
+    <div class="zhu-ab-side">
+      <button class="zhu-ai-sess-btn" id="zhuSessBtn" type="button">☰ 会话</button>
+    </div>
+    <h1 class="zhu-ab-title">AI 投研助手</h1>
+    <div class="zhu-ab-side zhu-right">
+      <button class="zhu-ai-sess-btn" id="zhuNewBtn" type="button">＋ 新建</button>
+    </div>
+  </header>
+
+  <!-- ===== 平台切换条 ===== -->
+  <div class="zhu-ai-bar">
+    <span class="zhu-ai-dot" id="zhuDot"></span>
+    <label for="zhuProvider">模型平台</label>
+    <select class="zhu-ai-select" id="zhuProvider">
+      <option value="">正在读取平台…</option>
+    </select>
+    <label class="zhu-ai-kb" for="zhuUseKb" title="开启后回答会先检索已入库的文档">
+      <input type="checkbox" id="zhuUseKb" checked>
+      <span class="zhu-ai-kb-box"></span>
+      <span>知识库</span>
+    </label>
+  </div>
+
+  <!-- ===== 消息区 ===== -->
+  <main class="zhu-chat" id="zhuChat"></main>
+
+  <!-- ===== 底部输入栏 ===== -->
+  <div class="zhu-ai-inputbar">
+    <textarea class="zhu-ai-input" id="zhuInput" rows="1" placeholder="问点什么，比如：换手率高说明什么？"></textarea>
+    <button class="zhu-ai-send" id="zhuSend" type="button">发送</button>
+  </div>
+
+  <!-- ===== 会话抽屉 ===== -->
+  <div class="zhu-ai-drawer-mask" id="zhuDrawerMask"></div>
+  <aside class="zhu-ai-drawer" id="zhuDrawer">
+    <div class="zhu-ai-drawer-hd">
+      <span>历史会话</span>
+      <button class="zhu-ai-newbtn" id="zhuDrawerNew" type="button">新建对话</button>
+    </div>
+    <div class="zhu-ai-sesslist" id="zhuSessList"></div>
+  </aside>
+
+</div>
+
+<script src="js/zhu_api.js"></script>
+<script src="js/zhu_common.js"></script>
+<script src="js/zhu_ai_chat.js"></script>
+</body>
+</html>

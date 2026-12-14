@@ -1,0 +1,53 @@
+/* =============================================================================
+   zhu_iconfont.css —— 全局图标字体样式
+   项目：同花顺仿站（手机 App 版）
+   作者：24001010915 朱思冰（姓名拼音缩写 zhu，本项目全部类名以 zhu 开头）
+   说明：图标字体来自 iconfont 矢量图标库（font_8d5l8fzk5b87iudi），
+        字体文件已下载到 font/ 目录本地引用，不依赖任何 CDN。
+        用法：<i class="zhu-if zhu-if-hangqing" aria-hidden="true"></i>
+   ============================================================================= */
+
+/* ---- 1. 声明图标字体：优先 woff2，逐级回退 ---- */
+@font-face {
+  font-family: "zhuiconfont";
+  src: url("../font/iconfont.woff2") format("woff2"),
+       url("../font/iconfont.woff")  format("woff"),
+       url("../font/iconfont.ttf")   format("truetype");
+  font-weight: normal;
+  font-style: normal;
+  font-display: block;      /* 图标不允许出现"先空白后跳字" */
+}
+
+/* ---- 2. 图标基类：统一盒模型、抗锯齿与垂直对齐 ---- */
+.zhu-if {
+  font-family: "zhuiconfont" !important;
+  font-style: normal;
+  font-weight: normal;
+  font-variant: normal;
+  text-transform: none;
+  line-height: 1;
+  display: inline-block;
+  speak: never;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ---- 3. 底部 Tab 导航用到的 5 个图标（码位取自 iconfont 私有区） ---- */
+.zhu-if-hangqing::before  { content: "\e635"; }  /* 行情 · 看板   icon-xiangmu      */
+.zhu-if-zixuan::before    { content: "\e63a"; }  /* 自选 · 星标   icon-shoucang1    */
+.zhu-if-paihang::before   { content: "\e61b"; }  /* 排行 · 排序   icon-paixu        */
+.zhu-if-zixun::before     { content: "\e652"; }  /* 资讯 · 公告   icon-gonggao      */
+.zhu-if-wode::before      { content: "\e637"; }  /* 我的 · 账户   icon-gerenzhanghu */
+
+/* ---- 4. 下导航图标尺寸：与原 SVG 版完全一致（22×22） ---- */
+.zhu-tabbar a .zhu-if {
+  width: 22px;
+  height: 22px;
+  font-size: 22px;
+  line-height: 22px;
+  text-align: center;
+}
+
+/* ---- 5. 其他位置（宫格、图标总览页）可复用同一套类 ---- */
+.zhu-if-lg { font-size: 28px; }
+.zhu-if-sm { font-size: 16px; }
