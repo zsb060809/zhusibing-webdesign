@@ -6,6 +6,7 @@
 
 ## 在线地址
 
+- **同花顺 AI 增强版（三级项目演示）**：<https://zsb060809.github.io/zhusibing-webdesign/tonghuashun/>
 - 课堂目录：<https://zsb060809.github.io/zhusibing-webdesign/>
 - Tab 选项卡：<https://zsb060809.github.io/zhusibing-webdesign/tabs.html>
 - 汽车上市价格表（课堂测试）：<https://zsb060809.github.io/zhusibing-webdesign/car-tabs.html>
