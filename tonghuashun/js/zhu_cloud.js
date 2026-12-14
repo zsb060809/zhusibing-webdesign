@@ -198,6 +198,32 @@
     zhuClState.loading = true;
     zhuClEl.refresh.disabled = true;
 
+    /* GitHub Pages 静态演示：不请求已下线的 Supabase 项目，展示本地快照 */
+    if (window.__ZHU_GH_DEMO__) {
+      zhuClState.sessions = [
+        { id: 1, title: '换手率高说明什么', provider: '硅基流动', msg_count: 4, updated_at: new Date().toISOString() },
+        { id: 2, title: '白酒板块最近怎么看', provider: '七牛', msg_count: 2, updated_at: new Date(Date.now() - 86400000).toISOString() }
+      ];
+      zhuClState.messages = [
+        { id: 1, session_id: 1, role: 'user', content: '换手率高说明什么？' },
+        { id: 2, session_id: 1, role: 'assistant', content: '换手率反映筹码交换的活跃程度，要结合股价位置和成交额一起看。' },
+        { id: 3, session_id: 1, role: 'user', content: '那低位高换手呢？' },
+        { id: 4, session_id: 1, role: 'assistant', content: '低位温和放量可能是资金关注，但需要后续量价配合确认。' },
+        { id: 5, session_id: 2, role: 'user', content: '白酒板块最近怎么看？' },
+        { id: 6, session_id: 2, role: 'assistant', content: '可以关注批价、渠道库存和合同负债变化，单看日涨跌意义不大。' }
+      ];
+      zhuClSetStatus(true, '演示数据（Supabase 快照）', 'GitHub Pages 静态演示 · 不发起外部请求');
+      zhuClEl.numSess.textContent = zhuClState.sessions.length;
+      zhuClEl.numMsg.textContent = zhuClState.messages.length;
+      zhuClEl.numDoc.textContent = '1';
+      zhuClEl.stat.hidden = false;
+      zhuClEl.tabs.hidden = false;
+      zhuClRender();
+      zhuClState.loading = false;
+      zhuClEl.refresh.disabled = false;
+      return;
+    }
+
     zhuClSetStatus(null, '正在连接 Supabase…', '数据来自云端数据库，不经过本地后端');
     zhuClEl.list.innerHTML = '<div class="zhu-cl-loading">读取中…</div>';
 
